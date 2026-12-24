@@ -20,15 +20,13 @@ const Loader = ({ message = '', variant = 'profile' }: LoaderProps) => (
                 <span className="loader-label">{message}</span>
                 <div className="loader-hero" aria-hidden="true">
                     <div className="loader-circle skeleton" />
-                    <div className="loader-block skeleton" />
+                    <div className="loader-title skeleton" />
+                    <div className="loader-summary skeleton" />
                 </div>
                 <div className="loader-section" aria-hidden="true">
                     <div className="loader-heading skeleton" />
-                    <div className="loader-cards">
-                        <div className="loader-card skeleton" />
-                        <div className="loader-card skeleton" />
-                        <div className="loader-card skeleton" />
-                    </div>
+                    <div className="loader-content skeleton" />
+                    <div className="loader-content skeleton" />
                 </div>
             </>
         ) : (

@@ -43,41 +43,58 @@
     }
 }
 
-/* The hero column is narrow; the section below spans the full content width.
-   The large gap mirrors the spacing between real sections. */
+/* Hero (portrait, name, summary) then one section (heading, two content blocks).
+   The wide gaps mirror the spacing between real sections. */
 .loader-profile {
     width: 100%;
-    gap: 6rem;
+    gap: 4.5rem;
 
     .loader-hero {
-        width: min(16rem, 70%);
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
-
-    .loader-section {
         width: 100%;
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 1.5rem;
+    }
+
+    .loader-circle {
+        width: min(15rem, 70%);
+        margin-bottom: 1.5rem;
+    }
+
+    .loader-title {
+        width: min(18rem, 100%);
+        height: 3rem;
+        border-radius: var(--border-radius);
+    }
+
+    .loader-summary {
+        width: min(27.5rem, 100%);
+        height: 5.5rem;
+        border-radius: var(--border-radius);
+    }
+
+    .loader-section {
+        width: min(46rem, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 2.25rem;
     }
 
     .loader-heading {
         width: min(14rem, 60%);
-        height: 2.25rem;
+        height: 3rem;
+        margin-bottom: 0.25rem;
         border-radius: var(--border-radius);
     }
 
-    .loader-cards {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-        gap: 1rem;
-    }
-
-    .loader-card {
-        height: 14rem;
+    .loader-content {
+        height: 16rem;
         border-radius: var(--border-radius);
+
+        &:last-child {
+            height: 17rem;
+        }
     }
 }
 
