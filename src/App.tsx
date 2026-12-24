@@ -1,7 +1,7 @@
 import './translations/i18next-config' // This import should be always at the top of the file
 
 import Clarity from '@microsoft/clarity'
-import React, { lazy, Suspense, useRef } from 'react'
+import React, { type ComponentType, lazy, Suspense, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import PageScrollProgressBar from 'react-page-scroll-progress-bar'
 import { Route, Routes } from 'react-router'
@@ -10,8 +10,13 @@ import LandingPage from './components/Pages/LandingPage/LandingPage'
 import AlertBannerProvider from './context/AlertBannerContext'
 import { ROUTES } from './utils/routes'
 
-// The decorative WebGL backdrop loads after the content so it never blocks it.
-const Stars = lazy(() => import('./components/Molecules/Stars/Stars'))
+// The decorative WebGL backdrop loads after the content so it never blocks it,
+// and a failed chunk load must not replace the page with the error screen.
+const Stars = lazy<ComponentType>(() =>
+    import('./components/Molecules/Stars/Stars').catch(() => ({
+        default: () => null,
+    }))
+)
 
 const PageNotFoundRedirect = lazy(
     () =>
