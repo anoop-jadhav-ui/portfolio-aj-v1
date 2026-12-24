@@ -34,8 +34,12 @@
         "zod": "^3.23.8"
     },
     "scripts": {
+        "articles:fetch": "node scripts/fetchHashnodeArticles.mjs",
+        "prestart": "yarn articles:fetch production",
         "start": "vite --config vite.config.ts --mode production",
+        "predev": "yarn articles:fetch development",
         "dev": "vite --config vite.config.ts --mode development",
+        "prebuild": "yarn articles:fetch production",
         "build": "tsc && vite build",
         "preview": "vite preview",
         "test": "vitest",

@@ -34,7 +34,7 @@ export const RecentArticleContextProvider = ({
                 const recentArticles = await getRecentArticles()
                 setRecentArticles(recentArticles)
             } catch (e) {
-                console.log(e)
+                console.error('Failed to load recent articles:', e)
             } finally {
                 setLoadingArticles(false)
             }

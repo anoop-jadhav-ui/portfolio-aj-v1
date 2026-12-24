@@ -103,5 +103,10 @@
         "skipLibCheck": true /* Skip type checking all .d.ts files. */
     },
     "exclude": ["node_modules", "dist", "build"],
-    "include": ["src", "test/setupTests.ts", "vite.config.ts"]
+    "include": [
+        "src",
+        "scripts/**/*.spec.ts",
+        "test/setupTests.ts",
+        "vite.config.ts"
+    ]
 }

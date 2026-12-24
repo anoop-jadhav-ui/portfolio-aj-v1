@@ -88,14 +88,9 @@ export interface ProfileData {
 export interface RecentArticle {
     title: string
     brief: string
-    slug: string
+    url: string
     coverImage: {
         url: string
-    }
+    } | null
     publishedAt: string
-    updatedAt: string
-}
-
-export interface Node {
-    node: RecentArticle
 }

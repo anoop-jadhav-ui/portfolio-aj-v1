@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 /dist
+/public/articles.json
 /build
 /.pnp
 .pnp.js
