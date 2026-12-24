@@ -34,7 +34,7 @@ $ yarn
 # Run the development server
 $ yarn dev
 
-# Run the production build
+# Run the Vite server in production mode
 $ yarn start
 
 # Build for production
@@ -43,6 +43,26 @@ $ yarn build
 # Run unit tests with coverage
 $ yarn test --coverage
 ```
+
+## Blog articles
+
+Articles are fetched from the blog's public RSS feed at build time, not through
+Hashnode GraphQL. No Hashnode Pro subscription or API token is needed.
+
+`yarn dev`, `yarn start`, and `yarn build` refresh `public/articles.json` before
+starting. The browser loads this same-origin snapshot, avoiding cross-origin RSS
+requests. The generated file is ignored by Git and included in Vite's production
+output. Builds need network access and fail explicitly if the feed cannot be
+fetched or parsed.
+
+Set `VITE_HASHNODE_BLOG_URL` in `.env.local` (or your deployment environment) to
+the public blog URL, such as `https://blog.anoopjadhav.in`, not the mail API URL.
+This blog URL is also the default when the variable is unset.
+
+To refresh manually, run `yarn articles:fetch` (production environment files) or
+`yarn articles:fetch development`. The latest six articles are stored and the
+existing UI displays three. New posts appear after the next build/deployment;
+`yarn preview` serves the already-built snapshot and does not refresh it.
 
 <div align="center">
   <img src="https://anoopjadhav.in/images/readme/githubReadmeFooter.png" alt="Portfolio Logo">

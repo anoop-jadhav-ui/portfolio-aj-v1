@@ -7,23 +7,21 @@ interface ArticleCardProps {
     articleDetails: RecentArticle
 }
 const ArticleCard = ({ articleDetails }: ArticleCardProps) => {
-    const blogUrl = `${import.meta.env.VITE_HASHNODE_BLOG_URL}\\${
-        articleDetails.slug
-    }`
-
     const redirectToBlogPage = () => {
-        window.open(blogUrl, '_blank')
+        window.open(articleDetails.url, '_blank', 'noopener,noreferrer')
     }
 
     return (
         <div className="article-card" onClick={redirectToBlogPage} tabIndex={0}>
             <div className="image-container">
-                <img
-                    src={articleDetails.coverImage?.url}
-                    width="100%"
-                    height="auto"
-                    alt={articleDetails.title}
-                />
+                {articleDetails.coverImage && (
+                    <img
+                        src={articleDetails.coverImage?.url}
+                        width="100%"
+                        height="auto"
+                        alt={articleDetails.title}
+                    />
+                )}
             </div>
             <div className="article-content">
                 <div>

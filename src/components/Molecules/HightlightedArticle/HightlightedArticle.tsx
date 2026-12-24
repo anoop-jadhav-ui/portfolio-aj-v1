@@ -7,10 +7,7 @@ interface ArticleCardProps {
 }
 const HightlightedArticle = ({ articleDetails }: ArticleCardProps) => {
     const redirectToBlogPage = () => {
-        const URL = `${import.meta.env.VITE_HASHNODE_BLOG_URL}\\${
-            articleDetails.slug
-        }`
-        window.open(URL, '_blank')
+        window.open(articleDetails.url, '_blank', 'noopener,noreferrer')
     }
     return (
         <div
@@ -19,11 +16,13 @@ const HightlightedArticle = ({ articleDetails }: ArticleCardProps) => {
             tabIndex={0}
         >
             <div className="article-image">
-                <img
-                    src={articleDetails.coverImage?.url}
-                    width="100%"
-                    alt={articleDetails.title}
-                />
+                {articleDetails.coverImage && (
+                    <img
+                        src={articleDetails.coverImage?.url}
+                        width="100%"
+                        alt={articleDetails.title}
+                    />
+                )}
             </div>
             <div className="content">
                 <div>

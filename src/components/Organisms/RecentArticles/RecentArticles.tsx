@@ -5,6 +5,7 @@ import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useRecentArticleContext } from '../../../context/RecentArticleContext'
 import { useTheme } from '../../../context/ThemeContext'
+import { hashnodeBlogUrl } from '../../../helpers/hashnodeApi'
 import Button from '../../Atoms/Button/Button'
 import ArticleCard from '../../Molecules/ArticleCard/ArticleCard'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
@@ -45,9 +46,7 @@ function RecentArticles() {
                             </div>
                             <div className="view-all-button text-center">
                                 <a
-                                    href={
-                                        import.meta.env.VITE_HASHNODE_BLOG_URL
-                                    }
+                                    href={hashnodeBlogUrl}
                                     target="_blank"
                                     rel="noreferrer"
                                     aria-label={t('button.viewAll')}

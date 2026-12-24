@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DarkModeSwitch } from 'react-toggle-dark-mode'
 import { useTheme } from '../../../context/ThemeContext'
+import { hashnodeBlogUrl } from '../../../helpers/hashnodeApi'
 import useScrollPosition from '../../../hooks/useScrollPosition'
 // import { ColorPickerSimple } from '../../Atoms/ColorPickerSelector/ColorPickerSelector'
 import { Logo } from '../../Atoms/Logo/Logo'
@@ -40,7 +41,7 @@ export default function Header() {
                     </div>
                     <div className="menuItem">
                         <a
-                            href={import.meta.env.VITE_HASHNODE_BLOG_URL}
+                            href={hashnodeBlogUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                         >
