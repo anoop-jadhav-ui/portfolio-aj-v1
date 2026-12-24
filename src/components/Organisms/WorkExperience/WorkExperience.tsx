@@ -10,6 +10,7 @@ import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { ExperienceDetails } from '../../../types/profileDataTypes'
 import Tag from '../../Atoms/Tag/Tag'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
 
 const WorkExperience = () => {
@@ -50,10 +51,7 @@ const WorkExperience = () => {
 
     return (
         <>
-            <h2 className="section-title h2 bold">
-                {sectionDetails.experience.label}
-                {sectionDetails.experience.icon}
-            </h2>
+            <SectionTitle section={sectionDetails.experience} />
             <div className="subsection work-experience-content">
                 {calculatedExperience.map((experienceDetail, key) => {
                     return (

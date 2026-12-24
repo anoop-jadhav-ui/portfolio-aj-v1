@@ -9,6 +9,7 @@ import { hashnodeBlogUrl } from '../../../helpers/hashnodeApi'
 import Button from '../../Atoms/Button/Button'
 import ArticleCard from '../../Molecules/ArticleCard/ArticleCard'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionWrapper from '../../Molecules/SectionWrapper/SectionWrapper'
 import RecentArticlesSkeleton from './RecentArticlesSkeleton'
 
@@ -25,10 +26,7 @@ function RecentArticles() {
         <>
             {recentArticles?.length > 0 && (
                 <>
-                    <h2 className="section-title h2 bold">
-                        {sectionDetails.recentArticles.label}
-                        {sectionDetails.recentArticles.icon}
-                    </h2>
+                    <SectionTitle section={sectionDetails.recentArticles} />
                     {isLoadingArticles && <RecentArticlesSkeleton />}
                     {!isLoadingArticles && (
                         <>

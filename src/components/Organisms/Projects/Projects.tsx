@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import ProjectCard from '../../Molecules/ProjectCard/ProjectCard'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionWrapper from '../../Molecules/SectionWrapper/SectionWrapper'
 
 function Projects() {
@@ -20,10 +21,7 @@ function Projects() {
 
     return (
         <>
-            <h2 className="section-title h2 bold">
-                {sectionDetails.projects.label}
-                {sectionDetails.projects.icon}
-            </h2>
+            <SectionTitle section={sectionDetails.projects} />
             <div className="subsection project-section-body">
                 {sortedProjects.map((projectDetails, index) => {
                     return (

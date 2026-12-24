@@ -1,6 +1,6 @@
 import './Header.css'
 
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DarkModeSwitch } from 'react-toggle-dark-mode'
@@ -18,12 +18,15 @@ export default function Header() {
     const { scrollPosition } = useScrollPosition()
     const { t } = useTranslation()
 
-    const isOverlayHeader = useMemo(() => {
+    const [isOverlayHeader, setIsOverlayHeader] = useState(false)
+
+    useEffect(() => {
         if (headerRef.current) {
-            const headerEle = headerRef.current.getBoundingClientRect()
-            return headerEle.bottom < scrollPosition
+            setIsOverlayHeader(
+                headerRef.current.getBoundingClientRect().bottom <
+                    scrollPosition
+            )
         }
-        return false
     }, [scrollPosition])
 
     const toDarkMode = () => {

@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { CertificateDetails } from '../../../types/profileDataTypes'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionWrapper from '../../Molecules/SectionWrapper/SectionWrapper'
 
 const Certifications = () => {
@@ -16,10 +17,7 @@ const Certifications = () => {
 
     return (
         <>
-            <h2 className="section-title h2 bold">
-                {sectionDetails.certifications.label}
-                {sectionDetails.certifications.icon}
-            </h2>
+            <SectionTitle section={sectionDetails.certifications} />
             <div className="subsection certifications-content">
                 {certifications.map(
                     (certificateDetail: CertificateDetails, key: number) => {

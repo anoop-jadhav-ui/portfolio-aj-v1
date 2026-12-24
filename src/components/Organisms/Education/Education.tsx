@@ -2,6 +2,7 @@ import React from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionWrapper from '../../Molecules/SectionWrapper/SectionWrapper'
 
 function Education() {
@@ -12,10 +13,7 @@ function Education() {
 
     return (
         <>
-            <h2 className="section-title h2 bold">
-                {sectionDetails.education.label}
-                {sectionDetails.education.icon}
-            </h2>
+            <SectionTitle section={sectionDetails.education} />
             <div className="subsection education-content">
                 {education.map((educationDetail, key) => {
                     return (

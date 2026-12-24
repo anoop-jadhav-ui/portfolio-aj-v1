@@ -33,19 +33,16 @@ const SectionInViewIdentifier = ({ sectionName }: { sectionName: string }) => {
                 }
             })
         },
-        []
+        [sectionName, setCurrentSectionInView]
     )
 
     useEffect(() => {
-        let observer: IntersectionObserver
-        if (compRef.current) {
-            observer = new IntersectionObserver(handleIntersection)
-            observer.observe(compRef.current)
-        }
-        return () => {
-            observer?.disconnect()
-        }
-    }, [compRef.current])
+        const element = compRef.current
+        if (!element) return
+        const observer = new IntersectionObserver(handleIntersection)
+        observer.observe(element)
+        return () => observer.disconnect()
+    }, [handleIntersection])
 
     return <div ref={compRef} className="section-floating-element" />
 }
@@ -66,7 +63,11 @@ const SectionWrapper =
             ) {
                 setSkillsSectionVisited(true)
             }
-        }, [currentSectionInView])
+        }, [
+            currentSectionInView,
+            isSkillsSectionVisited,
+            setSkillsSectionVisited,
+        ])
 
         return (
             <ErrorBoundary errorMessage={t('sectionLoadError')}>

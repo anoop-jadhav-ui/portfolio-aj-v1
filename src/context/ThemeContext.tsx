@@ -38,14 +38,8 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     }, [])
 
     useEffect(() => {
-        if (darkMode) {
-            document.querySelector('body')?.classList.add('dark')
-            document.querySelector('body')?.classList.remove('light')
-        } else {
-            document.querySelector('body')?.classList.add('light')
-            document.querySelector('body')?.classList.remove('dark')
-        }
-        console.log('color scheme', darkMode ? '🌑' : '🌞')
+        document.body.classList.toggle('dark', !!darkMode)
+        document.body.classList.toggle('light', !darkMode)
     }, [darkMode])
 
     useEffect(() => {
