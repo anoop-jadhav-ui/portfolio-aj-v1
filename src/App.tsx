@@ -6,7 +6,6 @@ import { useTranslation } from 'react-i18next'
 import PageScrollProgressBar from 'react-page-scroll-progress-bar'
 import { Route, Routes } from 'react-router'
 import ErrorBoundary from './components/Molecules/ErrorBoundary/ErrorBoundary'
-import ProfileCircleReveal from './components/Molecules/ProfileCircleReveal/ProfileCircleReveal'
 import { Stars } from './components/Molecules/Stars/Stars'
 import LandingPage from './components/Pages/LandingPage/LandingPage'
 import AlertBannerProvider from './context/AlertBannerContext'
@@ -39,7 +38,6 @@ export const App = () => {
                     bgColor="transparent"
                     color="var(--primary-color)"
                 />
-                <ProfileCircleReveal />
                 <Stars />
                 <div className="app-container" ref={AppRef}>
                     <Routes>
