@@ -59,6 +59,14 @@ used only by `vitest-preview`'s jsdom type definitions. Those definitions use
 the unchanged `Token.Location` type; runtime HTML parsing uses jsdom's own
 patched dependency.
 
+## Profile data
+
+Production waits for the Firebase profile before rendering profile content.
+If the request fails or the snapshot is empty, the app logs the failure and
+displays `src/data/testData.json` instead. Development uses this local snapshot
+without calling Firebase. The snapshot was refreshed from Firebase on
+2026-12-24; update it alongside future profile edits to keep offline content current.
+
 ## Blog articles
 
 Articles are fetched from the blog's public RSS feed at build time, not through

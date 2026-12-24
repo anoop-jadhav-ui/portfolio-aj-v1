@@ -1,8 +1,9 @@
 import { child, get, getDatabase, ref } from 'firebase/database'
 import testProfileData from '../data/testData.json'
 import firebaseApp from './firebaseApp'
+import { ProfileData } from '../types/profileDataTypes'
 
-export default async function fetchProfileData() {
+export default async function fetchProfileData(): Promise<ProfileData> {
     try {
         if (import.meta.env.MODE === 'development') {
             console.log('Loading local data. Skipping the api call.')
@@ -13,11 +14,14 @@ export default async function fetchProfileData() {
             if (snapshot.exists()) {
                 return snapshot.val()
             } else {
-                throw 'Api call failed.'
+                throw new Error('Firebase profile snapshot is empty.')
             }
         }
     } catch (err) {
-        console.log(err)
+        console.error(
+            'Failed to load Firebase profile; using the local snapshot:',
+            err
+        )
         return testProfileData
     }
 }

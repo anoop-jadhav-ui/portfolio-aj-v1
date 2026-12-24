@@ -58,6 +58,7 @@
     "home": "Home",
     "loadingSkillsModel": "Loading 3D Models",
     "loading": "Loading",
+    "loadingProfile": "Loading profile...",
     "loadingMessage": "Thanks for your patience.",
     "skillsSectionMessage": "While I'm always eager to explore new tools and technologies, Following are the ones I feel most comfortable with -",
     "downloadDialog": {

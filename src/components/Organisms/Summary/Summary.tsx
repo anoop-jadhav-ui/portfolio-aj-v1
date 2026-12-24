@@ -1,7 +1,7 @@
 import './Summary.css'
 
 import DOMPurify from 'dompurify'
-import parse from 'html-react-parser'
+import parse, { Element, Text } from 'html-react-parser'
 import moment from 'moment/moment'
 import React, { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +12,9 @@ import DownloadCVButton from '../../Molecules/DownloadCVButton/DownloadCVButton'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
 import portfolioImage from '/images/portfolio-app-img.webp'
+
+const highlightedExpertise =
+    'frontend engineering, full-stack development, and UI/UX design'
 
 const Summary = () => {
     const { profileData } = useProfileDataContext()
@@ -100,7 +103,34 @@ const Summary = () => {
             <h1 className="h1 bold main-title grey-1 text-cursor">
                 {overview.name}
             </h1>
-            <div className="body-text summary-text">{parse(purifiedHTML)}</div>
+            <div className="body-text summary-text">
+                {parse(purifiedHTML, {
+                    replace(node) {
+                        if (!(node instanceof Text)) return
+                        const index = node.data.indexOf(highlightedExpertise)
+                        if (index === -1) return
+                        let parent = node.parent
+                        while (parent) {
+                            if (
+                                parent instanceof Element &&
+                                parent.name === 'span'
+                            ) {
+                                return
+                            }
+                            parent = parent.parent
+                        }
+                        return (
+                            <>
+                                {node.data.slice(0, index)}
+                                <span>{highlightedExpertise}</span>
+                                {node.data.slice(
+                                    index + highlightedExpertise.length
+                                )}
+                            </>
+                        )
+                    },
+                })}
+            </div>
             <div className="summary-buttons">
                 <DownloadCVButton />
                 <ContactMeButton />

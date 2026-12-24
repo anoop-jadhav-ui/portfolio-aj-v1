@@ -15,19 +15,39 @@
     },
     "certifications": [
         {
+            "name": "GitHub Copilot",
+            "summary": "Github",
+            "urlToCertificate": "https://www.credly.com/badges/6efa4899-a7ab-454a-b572-d26eb4fbc6d1"
+        },
+        {
+            "name": "Microsoft Azure AI Fundamentals",
+            "summary": "Microsoft",
+            "urlToCertificate": "https://learn.microsoft.com/api/credentials/share/en-us/anoopjadhav/1FAE2B86BCE0A83F?sharingId=A0C726FA127CEBB"
+        },
+        {
+            "name": "Microsoft Azure Fundamentals",
+            "summary": "Microsoft",
+            "urlToCertificate": "https://learn.microsoft.com/api/credentials/share/en-us/anoopjadhav/388279BA4F66DEF9?sharingId=A0C726FA127CEBB"
+        },
+        {
+            "name": "Microsoft AI Transformation Leader",
+            "summary": "Microsoft",
+            "urlToCertificate": "https://learn.microsoft.com/en-us/users/anoopjadhav/credentials/1aed6f02eec5c023"
+        },
+        {
             "name": "Frontend Developer (React)",
             "summary": "Hackerrank.com",
             "urlToCertificate": "https://www.hackerrank.com/certificates/1cc74d43083a"
         },
         {
-            "name": "JavaScript (Basic & Intermediate)",
-            "summary": "Hackerrank.com",
-            "urlToCertificate": "https://www.hackerrank.com/certificates/b3e84c63b9a0"
-        },
-        {
-            "name": "React Js Certification",
+            "name": "React.js Certification",
             "summary": "Hackerrank.com",
             "urlToCertificate": "https://www.hackerrank.com/certificates/22cc457da9f4"
+        },
+        {
+            "name": "JavaScript",
+            "summary": "Hackerrank.com",
+            "urlToCertificate": "https://www.hackerrank.com/certificates/b3e84c63b9a0"
         },
         {
             "name": "HTML5: Structure, Syntax, and Semantics",
@@ -52,41 +72,41 @@
             "institute": "MIT Academy of Engineering",
             "percentage": "64",
             "place": "Alandi",
-            "type": "Bachelors in Computer Science & Engineering"
+            "type": "Bachelor of Engineering in Computer Science"
         },
         {
-            "institute": "Army Public School",
+            "institute": "Army School",
             "percentage": "77",
             "place": "Kirkee",
-            "type": "higher secondary"
+            "type": "Higher Secondary Education"
         }
     ],
     "experience": [
         {
             "fromDate": "27 January 2025",
             "name": "Microsoft",
-            "summary": "",
+            "summary": "<ul><li>Currently part of a UX team which enables AI for Microsoft clients.</li><li>Worked on 4 enterprise client engagements across energy, retail, healthcare, and sustainability, developing scalable web and mobile applications with a strong focus on user experience, accessibility, and performance.</li><li>Leveraged GitHub Copilot and AI-assisted development tools to accelerate development and improve productivity.</li></ul>",
             "toDate": "Present",
             "totalYears": ""
         },
         {
             "fromDate": "10 May 2021",
             "name": "Thoughtworks",
-            "summary": "<ul><li>Exploring Next.js and backend technologies like Nest.js, GCP, AWS, etc.</li><li>Exploring Three.js and Blender.</li><li>Currently working on multiple web apps for an E-commerce client.</li><li>Worked on a React Native app for a well-known energy company and supported the app features for a few months.</li><li>Worked as a full stack developer on a food, service, and delivery portal for a client in Germany.</li></ul>",
+            "summary": "<ul><li>Designed and developed 4 web applications for an e-commerce client using React, React Query, React Hook Forms, Mobx, and Material UI, delivering seamless user experiences.</li><li>Migrated the build system from Parcel to Vite, reducing build times from minutes to seconds and significantly enhancing developer productivity.</li><li>Collaborated on backend development, contributing to features built with Nest.js, Java, Spring Boot, Kafka, and leveraging Google Cloud for cloud services.</li><li>Implemented client-side PDF generation using React PDF to reduce backend complexity.</li><li>Developed and maintained a reusable component library, ensuring consistent UX and improving code reusability across 4 distinct applications.</li><li>Contributed to a React Native micro-frontend feature for a leading energy company, and successfully led the support team for 2 months.</li><li>Optimized performance of web application and developed full-stack features for a food service and delivery platform in Germany, providing UX support by creating wireframes and design mockups.</li></ul>",
             "toDate": "10 January 2025",
             "totalYears": ""
         },
         {
             "fromDate": "06 February 2017",
             "name": "Deloitte",
-            "summary": "<ul><li>Worked as UI Developer to build a custom application using Salesforce Aura Components for a public sector project.</li><li>Built a CSS framework for PDF Generation using CSS2 in Visualforce Pages.</li><li>Built a tool to export knowledge articles from Salesforce.</li><li>Built a UI tool that allowed the end user to generate components using drag and drop feature.</li><li>Built custom UI applications on top of standard CRM tool provided by Salesforce using Salesforce Lightning Web Components.</li><li>Also worked as a Visual Designer for several internal projects and events.</li></ul>",
+            "summary": "<ul><li>Developed custom Salesforce applications using Aura Components to enhance functionality for a public sector project.</li><li>Engineered a CSS framework for PDF generation in Visualforce Pages which reduced the development time for pdf.</li><li>Designed and implemented a tool to export Salesforce knowledge articles, streamlining data retrieval and sharing.</li><li>Created a drag-and-drop UI tool, enabling end users to easily generate components without technical expertise.</li><li>Built custom UI applications on top of the standard CRM platform using Salesforce Lightning Web Components (LWC) to deliver tailored user experiences.</li><li>Enhanced web and mobile application UIs by providing UX support, including wireframes and visual improvements, ensuring consistent and user-friendly interfaces.</li></ul>",
             "toDate": "29 April 2021",
             "totalYears": ""
         },
         {
             "fromDate": "28 August 2014",
             "name": "Cognizant",
-            "summary": "<ul><li>Initially started my career as SAP BASIS consultant where major tasks were system monitoring, data archiving, SAP System installation etc.</li><li>Later on moved to UI Development because of my interest towards web development and design. Started with learning SAP UI5, Angular.js along with other web essential languages.</li></ul>",
+            "summary": "<ul><li>I began my career as an SAP BASIS consultant, focusing on system monitoring, data archiving, SAP system installation, etc.</li><li>Transitioned to UI Development due to my interest in web development and design.</li><li>Learned basics like HTML, CSS, JavaScript, Jquery, AngularJs 1.x, SAP UI5 and contributed to internal projects.</li></ul>",
             "toDate": "17 January 2017",
             "totalYears": ""
         }
@@ -107,8 +127,8 @@
     ],
     "overview": {
         "name": "Anoop Jadhav",
-        "summary": "A passionate <span>Frontend Engineer</span> with <span>{totalYearsOfExperience} </span> of experience in <span>designing and developing web & mobile applications</span> using tools and technologies like React, React Native, Figma, Blender etc.",
-        "title": "UI DEVELOPER"
+        "summary": "I'm a <span>UX Engineer</span> with <span>{totalYearsOfExperience}</span> of experience in frontend engineering, full-stack development, and UI/UX design. I build scalable, high-performance web and mobile applications, combining technical expertise with a design-first mindset.",
+        "title": "UX Engineer"
     },
     "projects": [
         {
@@ -134,33 +154,6 @@
             "status": "Complete",
             "tags": ["React Js", "React Three Fibre", "Threejs"],
             "url": "https://threejs-model-psi.vercel.app/"
-        },
-        {
-            "description": "This is a pair programming assist tool to collaborate, conquer challenges, and code together seamlessly.",
-            "github": "https://github.com/anoop-jadhav-ui/pp-react-app",
-            "priority": 999,
-            "projectName": "PairAssist (Pair Programming)",
-            "status": "In Progress",
-            "tags": ["React Js", "Typescript"],
-            "url": "https://codebuddy-iota.vercel.app/"
-        },
-        {
-            "description": "A React App to manage guests or organize an event. The idea behind creation of this app was to manage the guests or events in this covid pandemic situation because of the limition on the number of guests allowed by the government authorities.",
-            "github": "https://github.com/anoop-jadhav-ui/guest-tracker",
-            "priority": 999,
-            "projectName": "Guest Tracker",
-            "status": "In Progress",
-            "tags": ["React Js", "Firebase"],
-            "url": "https://guesttracker.netlify.app"
-        },
-        {
-            "description": "This is my second portfolio web application which I am building to learn Next Js and Three.js. I am using MUI as a design system. Although this is still work in progress, feel free to check out the app and the github repo.",
-            "github": "https://github.com/anoop-jadhav-ui/portfolio-next",
-            "priority": 999,
-            "projectName": "NextJs Portfolio App",
-            "status": "In Progress",
-            "tags": ["Next Js", "Firebase", "Typescript"],
-            "url": "https://portfolio-next-snowy.vercel.app/"
         }
     ],
     "skills": {

@@ -8,11 +8,13 @@ import MainBody from '../../Molecules/MainBody/MainBody'
 
 export const LandingPage = () => {
     const { isMobile } = useTheme()
-    const { leftPaneData } = useProfileDataContext()
+    const { leftPaneData, isLoadingProfile } = useProfileDataContext()
 
     return (
         <>
-            {!isMobile && leftPaneData && <LeftPane />}
+            {!isLoadingProfile && !isMobile && leftPaneData.length > 0 && (
+                <LeftPane />
+            )}
             <MainBody />
         </>
     )

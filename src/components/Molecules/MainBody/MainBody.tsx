@@ -1,6 +1,7 @@
 import './MainBody.css'
 
 import React, { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import Loader from '../../Atoms/Loader/Loader'
 import Header from '../Header/Header'
@@ -29,7 +30,9 @@ export interface SectionProps {
 const MainBody = () => {
     const {
         profileData: { appFeatureAvailability },
+        isLoadingProfile,
     } = useProfileDataContext()
+    const { t } = useTranslation()
 
     const {
         projects,
@@ -43,21 +46,31 @@ const MainBody = () => {
         skills,
     } = appFeatureAvailability
 
+    const loadingProfile = (
+        <div role="status" aria-busy="true">
+            <Loader isFullScreen={false} message={t('loadingProfile')} />
+        </div>
+    )
+
     return (
         <div className="main-body">
             <Header />
-            <Summary />
-            <Suspense fallback={<Loader />}>
-                {recentArticles && <RecentArticles />}
-                {projects && <Projects />}
-                {experience && <WorkExperience />}
-                {skills && <Skills />}
-                {education && <Education />}
-                {certifications && <Certifications />}
-                {hobbies && <Hobbies />}
-                {getInTouch && <GetInTouch />}
-                {contactDetails && <Contact />}
-            </Suspense>
+            {isLoadingProfile ? (
+                loadingProfile
+            ) : (
+                <Suspense fallback={loadingProfile}>
+                    <Summary />
+                    {recentArticles && <RecentArticles />}
+                    {projects && <Projects />}
+                    {experience && <WorkExperience />}
+                    {skills && <Skills />}
+                    {education && <Education />}
+                    {certifications && <Certifications />}
+                    {hobbies && <Hobbies />}
+                    {getInTouch && <GetInTouch />}
+                    {contactDetails && <Contact />}
+                </Suspense>
+            )}
         </div>
     )
 }

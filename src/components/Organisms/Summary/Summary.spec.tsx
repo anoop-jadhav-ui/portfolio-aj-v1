@@ -1,0 +1,78 @@
+import { render, screen } from '@testing-library/react'
+import React from 'react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { useProfileDataContext } from '../../../context/ProfileDataContext'
+import profile from '../../../data/testData.json'
+import TranslationSeed from '../../../testUtils/TranslationSeed'
+import Summary from './Summary'
+
+vi.mock('../../../context/ProfileDataContext')
+vi.mock('../../../context/ThemeContext', () => ({
+    useTheme: () => ({ darkMode: true }),
+}))
+vi.mock('../../Molecules/SectionWrapper/SectionWrapper', () => ({
+    default: (Component: React.ComponentType) => Component,
+}))
+vi.mock('../../Molecules/DownloadCVButton/DownloadCVButton', () => ({
+    default: () => null,
+}))
+vi.mock('../../Molecules/ContactMeButton/ContactMeButton', () => ({
+    default: () => null,
+}))
+
+const expertise =
+    'frontend engineering, full-stack development, and UI/UX design'
+
+const renderSummary = (summary = profile.overview.summary) => {
+    vi.mocked(useProfileDataContext).mockReturnValue({
+        profileData: {
+            ...profile,
+            overview: { ...profile.overview, summary },
+        },
+        leftPaneData: [],
+        isLoadingProfile: false,
+    })
+    return render(
+        <TranslationSeed>
+            <Summary />
+        </TranslationSeed>
+    )
+}
+
+afterEach(() => {
+    vi.clearAllMocks()
+})
+
+describe('profile summary emphasis', () => {
+    it('preserves Firebase markup and highlights the selected expertise phrase', () => {
+        renderSummary()
+
+        expect(screen.getByText('UX Engineer').tagName).toBe('SPAN')
+        expect(screen.getByText(expertise).tagName).toBe('SPAN')
+        expect(screen.getByText(/^\d+ years$/).tagName).toBe('SPAN')
+        expect(
+            screen.queryByText('{totalYearsOfExperience}')
+        ).not.toBeInTheDocument()
+    })
+
+    it('does not nest highlights when Firebase already includes the emphasis', () => {
+        const { container } = renderSummary(
+            `Experience in <span><strong>${expertise}</strong></span>.`
+        )
+
+        expect(container.querySelector('.summary-text span span')).toBeNull()
+        expect(screen.getByText(expertise).closest('span')).not.toBeNull()
+    })
+
+    it('keeps sanitizing Firebase HTML before adding presentation-only emphasis', () => {
+        const { container } = renderSummary(
+            `Experience in ${expertise}. <script>alert('unsafe')</script><img src="x" onerror="alert('unsafe')" />`
+        )
+
+        expect(container.querySelector('script')).toBeNull()
+        expect(
+            container.querySelector('.summary-text img')
+        ).not.toHaveAttribute('onerror')
+        expect(screen.getByText(expertise).tagName).toBe('SPAN')
+    })
+})

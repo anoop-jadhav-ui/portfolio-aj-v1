@@ -1,14 +1,21 @@
-import React, { createContext, useContext, useEffect, useState } from 'react'
+import React, {
+    createContext,
+    useContext,
+    useEffect,
+    useMemo,
+    useState,
+} from 'react'
 import getFilteredLeftPaneData, {
     LeftPaneMenuItem,
 } from '../components/Molecules/LeftPane/leftPaneData'
-import initialProfileData from '../data/testData.json'
+import { initialProfileData } from '../helpers/defaultValues'
 import fetchProfileData from '../helpers/fetchProfileData'
 import { ProfileData } from '../types/profileDataTypes'
 
 interface ProfileDataContextType {
     profileData: ProfileData
     leftPaneData: Array<LeftPaneMenuItem>
+    isLoadingProfile: boolean
 }
 type ProfileDataContextProps = {
     children: React.ReactNode
@@ -16,6 +23,7 @@ type ProfileDataContextProps = {
 const defaultGobalContext: ProfileDataContextType = {
     profileData: initialProfileData,
     leftPaneData: [],
+    isLoadingProfile: true,
 }
 
 const ProfileDataContext =
@@ -27,21 +35,22 @@ export const ProfileDataContextProvider = ({
 }: ProfileDataContextProps) => {
     const [profileData, setProfileData] =
         useState<ProfileData>(initialProfileData)
-    const [leftPaneData, setLeftPaneData] = useState<Array<LeftPaneMenuItem>>(
-        getFilteredLeftPaneData({
-            ...initialProfileData.appFeatureAvailability,
-        })
+    const [isLoadingProfile, setLoadingProfile] = useState(true)
+    const leftPaneData = useMemo(
+        () => getFilteredLeftPaneData(profileData.appFeatureAvailability),
+        [profileData]
     )
 
     useEffect(() => {
+        let active = true
         fetchProfileData().then((profileData) => {
+            if (!active) return
             setProfileData(profileData)
-            setLeftPaneData(
-                getFilteredLeftPaneData({
-                    ...profileData.appFeatureAvailability,
-                })
-            )
+            setLoadingProfile(false)
         })
+        return () => {
+            active = false
+        }
     }, [])
 
     return (
@@ -49,6 +58,7 @@ export const ProfileDataContextProvider = ({
             value={{
                 profileData,
                 leftPaneData,
+                isLoadingProfile,
             }}
         >
             {children}
