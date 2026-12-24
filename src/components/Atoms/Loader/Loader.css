@@ -43,11 +43,10 @@
     }
 }
 
-/* Hero (portrait, name, summary) then one section (heading, two content blocks).
-   The wide gaps mirror the spacing between real sections. */
+/* Hero and section are two groups: tight spacing inside each, a large gap between. */
 .loader-profile {
     width: 100%;
-    gap: 4.5rem;
+    gap: 7rem;
 
     .loader-hero {
         width: 100%;
@@ -59,7 +58,6 @@
 
     .loader-circle {
         width: min(15rem, 70%);
-        margin-bottom: 1.5rem;
     }
 
     .loader-title {
@@ -78,13 +76,12 @@
         width: min(46rem, 100%);
         display: flex;
         flex-direction: column;
-        gap: 2.25rem;
+        gap: 1rem;
     }
 
     .loader-heading {
         width: min(14rem, 60%);
         height: 3rem;
-        margin-bottom: 0.25rem;
         border-radius: var(--border-radius);
     }
 
