@@ -46,11 +46,7 @@ const MainBody = () => {
         skills,
     } = appFeatureAvailability
 
-    const loadingProfile = (
-        <div role="status" aria-busy="true">
-            <Loader isFullScreen={false} message={t('loadingProfile')} />
-        </div>
-    )
+    const loadingProfile = <Loader message={t('loadingProfile')} />
 
     return (
         <div className="main-body">
