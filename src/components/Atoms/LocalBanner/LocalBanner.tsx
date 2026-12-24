@@ -1,10 +1,9 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import { useLocaleAlertBanner } from '../../../context/LocalAlertBannerContext'
+import DismissButton from '../DismissButton/DismissButton'
 import './LocalBanner.css'
 
 const LocalBanner = () => {
-    const { t } = useTranslation()
     const { type, message, isAlertBannerVisible, hideAlertBanner } =
         useLocaleAlertBanner()
 
@@ -19,12 +18,7 @@ const LocalBanner = () => {
             <div className="banner-text" role="alert">
                 {message}
             </div>
-            <button
-                type="button"
-                className="cross"
-                aria-label={t('accessibility.dismissMessage')}
-                onClick={hideAlertBanner}
-            />
+            <DismissButton onClick={hideAlertBanner} />
         </div>
     )
 }

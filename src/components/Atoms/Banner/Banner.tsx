@@ -1,12 +1,11 @@
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import { useAlertBanner } from '../../../context/AlertBannerContext'
+import DismissButton from '../DismissButton/DismissButton'
 import './Banner.css'
 
 export type BannerStatus = 'success' | 'neutral' | 'error'
 
 const Banner = () => {
-    const { t } = useTranslation()
     const { type, message, isAlertBannerVisible, hideAlertBanner } =
         useAlertBanner()
 
@@ -21,12 +20,7 @@ const Banner = () => {
             <div className="banner-text" role="alert">
                 {message}
             </div>
-            <button
-                type="button"
-                className="cross"
-                aria-label={t('accessibility.dismissMessage')}
-                onClick={hideAlertBanner}
-            />
+            <DismissButton onClick={hideAlertBanner} />
         </div>
     )
 }
