@@ -50,10 +50,10 @@ const WorkExperience = () => {
 
     return (
         <>
-            <div className="section-title h2 bold">
+            <h2 className="section-title h2 bold">
                 {sectionDetails.experience.label}
                 {sectionDetails.experience.icon}
-            </div>
+            </h2>
             <div className="subsection work-experience-content">
                 {calculatedExperience.map((experienceDetail, key) => {
                     return (
@@ -69,9 +69,9 @@ const WorkExperience = () => {
                             </div>
                             <div className="stepper-content">
                                 <div className="experience-header">
-                                    <div className="h3 grey1 bold">
+                                    <h3 className="h3 grey1 bold">
                                         {experienceDetail.name}
-                                    </div>
+                                    </h3>
                                     <div className="label primary-color">
                                         {experienceDetail.totalYears.trim() !==
                                             '' && (

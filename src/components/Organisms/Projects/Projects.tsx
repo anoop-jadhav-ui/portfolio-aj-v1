@@ -20,10 +20,10 @@ function Projects() {
 
     return (
         <>
-            <div className="section-title h2 bold">
+            <h2 className="section-title h2 bold">
                 {sectionDetails.projects.label}
                 {sectionDetails.projects.icon}
-            </div>
+            </h2>
             <div className="subsection project-section-body">
                 {sortedProjects.map((projectDetails, index) => {
                     return (

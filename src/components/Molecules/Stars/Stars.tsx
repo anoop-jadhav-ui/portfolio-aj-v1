@@ -10,6 +10,7 @@ import React, {
 import * as THREE from 'three'
 import { InstancedMesh, PointLight, Vector3 } from 'three'
 import { useTheme } from '../../../context/ThemeContext'
+import usePrefersReducedMotion from '../../../hooks/usePrefersReducedMotion'
 
 const cameraPosVector = new Vector3(0, 0, 200)
 
@@ -18,9 +19,11 @@ function Random(min: number, max: number) {
 }
 
 const Star = ({
+    animate,
     scrollSpeed,
     scrollDirection,
 }: {
+    animate: boolean
     scrollSpeed: number
     scrollDirection: number
 }) => {
@@ -52,7 +55,9 @@ const Star = ({
         startTransition(() => {
             particles.forEach((particle, index) => {
                 const { x, y, z, speed } = particle
-                particle.time += speed * scrollSpeed * scrollDirection
+                particle.time += animate
+                    ? speed * scrollSpeed * scrollDirection
+                    : 0
                 const t = particle.time
                 dummy.position.set(x, y, z + (t % 100))
                 dummy.updateMatrix()
@@ -85,11 +90,14 @@ const Star = ({
 }
 
 export const Stars = () => {
+    const prefersReducedMotion = usePrefersReducedMotion()
     const [scrollSpeed, setScrollSpeed] = useState(1)
     const [scrollDirection, setScrollDirection] = useState(1)
     const lastScrollY = useRef(0)
 
     useEffect(() => {
+        if (prefersReducedMotion) return
+
         const handleScroll = () => {
             const currentScrollY = window.scrollY
             const delta = currentScrollY - lastScrollY.current
@@ -109,10 +117,12 @@ export const Stars = () => {
         return () => {
             window.removeEventListener('scroll', handleScroll)
         }
-    }, [])
+    }, [prefersReducedMotion])
 
     return (
         <Canvas
+            aria-hidden="true"
+            frameloop={prefersReducedMotion ? 'demand' : 'always'}
             style={{
                 height: '100vH',
                 position: 'fixed',
@@ -126,6 +136,7 @@ export const Stars = () => {
             <>
                 <PerspectiveCamera makeDefault position={cameraPosVector} />
                 <Star
+                    animate={!prefersReducedMotion}
                     scrollSpeed={scrollSpeed}
                     scrollDirection={scrollDirection}
                 />

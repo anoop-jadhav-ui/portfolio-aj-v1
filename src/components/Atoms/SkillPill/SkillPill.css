@@ -24,7 +24,7 @@
     .name {
         font-weight: bold;
         text-transform: uppercase;
-        font-size: 0.8125rem;
+        font-size: var(--font-small);
     }
 
     .open-link-icon {

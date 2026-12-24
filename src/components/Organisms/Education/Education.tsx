@@ -12,10 +12,10 @@ function Education() {
 
     return (
         <>
-            <div className="section-title h2 bold">
+            <h2 className="section-title h2 bold">
                 {sectionDetails.education.label}
                 {sectionDetails.education.icon}
-            </div>
+            </h2>
             <div className="subsection education-content">
                 {education.map((educationDetail, key) => {
                     return (

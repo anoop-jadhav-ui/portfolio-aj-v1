@@ -32,12 +32,27 @@
 
             .menuItem {
                 .darkModeSwitch {
-                    position: relative;
-                    top: 0.25rem;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: var(--touch-target);
+                    min-height: var(--touch-target);
+
+                    border: 0;
+                    border-radius: var(--border-radius);
+                    background: none;
+                    color: inherit;
+                    cursor: pointer;
                 }
 
                 a {
-                    font-size: 1rem;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: var(--touch-target);
+                    padding-block: calc((var(--touch-target) - 1.5rem) / 2);
+                    font-size: max(1rem, 14px);
+                    line-height: 1.5rem;
                     color: var(--grey1);
 
                     &:hover {
@@ -55,7 +70,9 @@
                             content: '•';
                             font-size: 1rem;
                             position: absolute;
-                            top: 70%;
+                            top: calc(
+                                (var(--touch-target) - 1.5rem) / 2 + 1.05rem
+                            );
                             left: 50%;
                             transform: translateX(-50%);
                         }

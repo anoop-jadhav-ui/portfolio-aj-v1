@@ -25,10 +25,10 @@ function RecentArticles() {
         <>
             {recentArticles?.length > 0 && (
                 <>
-                    <div className="section-title h2 bold">
+                    <h2 className="section-title h2 bold">
                         {sectionDetails.recentArticles.label}
                         {sectionDetails.recentArticles.icon}
-                    </div>
+                    </h2>
                     {isLoadingArticles && <RecentArticlesSkeleton />}
                     {!isLoadingArticles && (
                         <>

@@ -1,6 +1,5 @@
 .left-pane-item {
     list-style: none;
-    cursor: pointer;
     font-size: 16px;
     color: var(--grey5);
 
@@ -9,11 +8,20 @@
         font-weight: bold;
     }
 
-    cursor: pointer;
+    button {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-height: var(--touch-target);
 
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+        border: 0;
+        background: none;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
 
     svg {
         width: 1rem;

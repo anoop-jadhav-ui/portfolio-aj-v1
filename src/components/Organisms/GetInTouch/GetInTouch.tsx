@@ -10,10 +10,10 @@ export const GetInTouch = () => {
     const { t } = useTranslation()
     return (
         <>
-            <div className="section-title h2 bold">
+            <h2 className="section-title h2 bold">
                 {sectionDetails.getInTouch.label}
                 {sectionDetails.getInTouch.icon}
-            </div>
+            </h2>
             <div id="contact-form" className="subsection message-content">
                 <div className="subsection-data">
                     <p className="subsection-title body-text">

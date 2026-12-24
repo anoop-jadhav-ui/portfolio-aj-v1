@@ -16,21 +16,21 @@ const Certifications = () => {
 
     return (
         <>
-            <div className="section-title h2 bold">
+            <h2 className="section-title h2 bold">
                 {sectionDetails.certifications.label}
                 {sectionDetails.certifications.icon}
-            </div>
+            </h2>
             <div className="subsection certifications-content">
                 {certifications.map(
                     (certificateDetail: CertificateDetails, key: number) => {
                         return (
                             <div className="subsection-data" key={String(key)}>
-                                <span
-                                    className="h3 grey1 bold"
+                                <h3
+                                    className="grey1 bold h3"
                                     data-testid="name"
                                 >
                                     {certificateDetail.name}
-                                </span>
+                                </h3>
                                 <div className="primary-color default-text">
                                     <a
                                         href={

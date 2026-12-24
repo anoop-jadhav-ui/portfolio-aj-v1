@@ -1,5 +1,6 @@
 import { Github, Link } from 'lucide-react'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import { ProjectDetails } from '../../../types/profileDataTypes'
 import Tag from '../../Atoms/Tag/Tag'
 import './ProjectCard.css'
@@ -9,20 +10,25 @@ const ProjectCard = ({
 }: {
     projectDetails: ProjectDetails
 }) => {
-    const openGithubLink = (evt: React.MouseEvent<HTMLDivElement>) => {
-        evt.stopPropagation()
-        window.open(projectDetails.github, '_blank', 'noopener')
-    }
-
-    const openProjectLink = (evt: React.MouseEvent<HTMLDivElement>) => {
-        evt.stopPropagation()
-        window.open(projectDetails.url, '_blank', 'noopener')
-    }
+    const { t } = useTranslation()
 
     return (
-        <div className="project-card" onClick={openProjectLink}>
+        <div className="project-card">
             <div>
-                <div className="h4 bold">{projectDetails.projectName}</div>
+                <h3 className="h4 bold">
+                    {projectDetails.url ? (
+                        <a
+                            className="project-link"
+                            href={projectDetails.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            {projectDetails.projectName}
+                        </a>
+                    ) : (
+                        projectDetails.projectName
+                    )}
+                </h3>
                 <div className="tags">
                     {projectDetails.tags?.map((ele, index) => {
                         return <Tag label={ele} key={String(index)} />
@@ -33,14 +39,22 @@ const ProjectCard = ({
             <div className="footer">
                 <div className="projectlinks">
                     {projectDetails.github && (
-                        <div onClick={openGithubLink} className="link">
-                            <Github className="contactimg" />
-                        </div>
+                        <a
+                            className="link"
+                            href={projectDetails.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={t('accessibility.viewSource', {
+                                name: projectDetails.projectName,
+                            })}
+                        >
+                            <Github className="contactimg" aria-hidden="true" />
+                        </a>
                     )}
                     {projectDetails.url && (
-                        <div onClick={openProjectLink} className="link">
+                        <span className="link" aria-hidden="true">
                             <Link className="contactimg" />
-                        </div>
+                        </span>
                     )}
                 </div>
                 {/* <div className={`projectstatus ${projectDetails.status}`}>

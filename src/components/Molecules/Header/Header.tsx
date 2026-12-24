@@ -10,6 +10,8 @@ import useScrollPosition from '../../../hooks/useScrollPosition'
 // import { ColorPickerSimple } from '../../Atoms/ColorPickerSelector/ColorPickerSelector'
 import { Logo } from '../../Atoms/Logo/Logo'
 
+const noop = () => undefined
+
 export default function Header() {
     const headerRef = useRef<HTMLDivElement>(null)
     const { darkMode, setDarkMode, isMobile } = useTheme()
@@ -53,17 +55,22 @@ export default function Header() {
                         <ColorPickerSelector />
                     </div> */}
                     <div className="menuItem">
-                        <div
+                        <button
+                            type="button"
                             className="darkModeSwitch"
-                            title="Toggle dark mode"
+                            title={t('accessibility.toggleTheme')}
+                            aria-label={t('accessibility.toggleTheme')}
+                            aria-pressed={darkMode}
+                            onClick={toDarkMode}
                         >
                             <DarkModeSwitch
                                 checked={darkMode}
-                                onChange={toDarkMode}
+                                onChange={noop}
                                 size={isMobile ? 20 : 28}
                                 sunColor="var(--primary-color)"
+                                aria-hidden="true"
                             />
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>

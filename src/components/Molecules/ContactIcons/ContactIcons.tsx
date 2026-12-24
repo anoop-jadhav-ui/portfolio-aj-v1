@@ -2,9 +2,11 @@ import './ContactIcons.css'
 
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 
 const ContactIcons = ({ className }: { className: string }) => {
+    const { t } = useTranslation()
     const {
         profileData: { contactDetails },
     } = useProfileDataContext()
@@ -16,10 +18,11 @@ const ContactIcons = ({ className }: { className: string }) => {
             <div className="subsection-data">
                 <a
                     href={`mailto: ${emailId}`}
-                    title="Email Address"
+                    title={t('accessibility.emailAddressLink')}
+                    aria-label={t('accessibility.emailAddressLink')}
                     className="social-link"
                 >
-                    <Mail size={ICON_SIZE} />
+                    <Mail size={ICON_SIZE} aria-hidden="true" />
                 </a>
             </div>
             <div className="subsection-data">
@@ -27,10 +30,11 @@ const ContactIcons = ({ className }: { className: string }) => {
                     href={linkedin}
                     rel="noopener noreferrer"
                     target="_blank"
-                    title="Linkedin"
+                    title={t('accessibility.linkedinLink')}
+                    aria-label={t('accessibility.linkedinLink')}
                     className="social-link"
                 >
-                    <Linkedin size={ICON_SIZE} />
+                    <Linkedin size={ICON_SIZE} aria-hidden="true" />
                 </a>
             </div>
             <div className="subsection-data">
@@ -38,10 +42,11 @@ const ContactIcons = ({ className }: { className: string }) => {
                     href={`https://www.instagram.com/${instaId}`}
                     rel="noopener noreferrer"
                     target="_blank"
-                    title="Instagram"
+                    title={t('accessibility.instagramLink')}
+                    aria-label={t('accessibility.instagramLink')}
                     className="social-link"
                 >
-                    <Instagram size={ICON_SIZE} />
+                    <Instagram size={ICON_SIZE} aria-hidden="true" />
                 </a>
             </div>
 
@@ -51,10 +56,11 @@ const ContactIcons = ({ className }: { className: string }) => {
                     href={github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Github"
+                    title={t('accessibility.githubLink')}
+                    aria-label={t('accessibility.githubLink')}
                     className="social-link"
                 >
-                    <Github size={ICON_SIZE} />
+                    <Github size={ICON_SIZE} aria-hidden="true" />
                 </a>
             </div>
         </div>

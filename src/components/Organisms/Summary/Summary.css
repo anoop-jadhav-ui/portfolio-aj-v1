@@ -154,7 +154,16 @@
 @media screen and (max-width: 768px) {
     .summary-mobile {
         .summary-text {
-            font-size: 1rem;
+            font-size: var(--font-body);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .summary-section {
+        .mainlogo-wrapper .ring,
+        .main-title.text-cursor::after {
+            animation: none;
         }
     }
 }

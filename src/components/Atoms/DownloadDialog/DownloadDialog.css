@@ -39,9 +39,19 @@
             color: var(--primary-color);
         }
 
-        .close-icon {
-            position: relative;
-            top: 0.4rem;
+        .close-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            min-width: var(--touch-target);
+            min-height: var(--touch-target);
+            margin: -0.5rem -0.5rem 0 0;
+
+            border: 0;
+            border-radius: var(--border-radius);
+            background: none;
+            cursor: pointer;
 
             &:hover {
                 filter: brightness(85%);

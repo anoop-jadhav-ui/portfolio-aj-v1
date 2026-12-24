@@ -63,6 +63,17 @@
     "skillsSectionMessage": "While I'm always eager to explore new tools and technologies, Following are the ones I feel most comfortable with -",
     "downloadDialog": {
         "title": "Download CV",
-        "description": " Would you like to share a quick message before downloading my CV?"
+        "description": "Share your name, email, and a short message to download my CV."
+    },
+    "accessibility": {
+        "viewSource": "View {{name}} source code on GitHub",
+        "closeDialog": "Close dialog",
+        "toggleTheme": "Dark mode",
+        "toggleSectionNav": "Section navigation",
+        "dismissMessage": "Dismiss message",
+        "emailAddressLink": "Email",
+        "linkedinLink": "LinkedIn",
+        "instagramLink": "Instagram",
+        "githubLink": "GitHub"
     }
 }
