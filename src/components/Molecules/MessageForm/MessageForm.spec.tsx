@@ -39,6 +39,23 @@ describe('<MessageForm/>', () => {
         expect(axiosInstance.post).not.toHaveBeenCalled()
     })
 
+    it('ties each validation error to its field for assistive technology', async () => {
+        render(<ComponentUnderTest />)
+
+        fireEvent.click(screen.getByRole('button', { name: /Send/i }))
+
+        const nameInput = screen.getByLabelText(/Full Name/i)
+        const error = await screen.findByText('Please enter your Full Name')
+
+        expect(nameInput).toBeRequired()
+        expect(nameInput).toHaveAttribute('aria-invalid', 'true')
+        expect(nameInput).toHaveAccessibleDescription(
+            'Please enter your Full Name'
+        )
+        expect(error).toHaveAttribute('role', 'alert')
+        expect(nameInput).toHaveAttribute('autocomplete', 'name')
+    })
+
     it('rejects an invalid email before submitting', async () => {
         render(<ComponentUnderTest />)
         fireEvent.change(screen.getByLabelText(/Full Name/i), {

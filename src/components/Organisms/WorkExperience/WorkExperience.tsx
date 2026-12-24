@@ -10,6 +10,7 @@ import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { ExperienceDetails } from '../../../types/profileDataTypes'
 import Tag from '../../Atoms/Tag/Tag'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
 
 const WorkExperience = () => {
@@ -50,15 +51,12 @@ const WorkExperience = () => {
 
     return (
         <>
-            <div className="section-title h2 bold">
-                {sectionDetails.experience.label}
-                {sectionDetails.experience.icon}
-            </div>
+            <SectionTitle section={sectionDetails.experience} />
             <div className="subsection work-experience-content">
                 {calculatedExperience.map((experienceDetail, key) => {
                     return (
                         <div
-                            key={String(key)}
+                            key={`${experienceDetail.name}-${experienceDetail.fromDate}`}
                             className="subsection-data stepper"
                         >
                             <div className="stepper-icon">
@@ -69,9 +67,9 @@ const WorkExperience = () => {
                             </div>
                             <div className="stepper-content">
                                 <div className="experience-header">
-                                    <div className="h3 grey1 bold">
+                                    <h3 className="h3 grey1 bold">
                                         {experienceDetail.name}
-                                    </div>
+                                    </h3>
                                     <div className="label primary-color">
                                         {experienceDetail.totalYears.trim() !==
                                             '' && (

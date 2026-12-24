@@ -31,19 +31,20 @@ const LeftPane = () => {
                 <div className="left-pane-header bold">
                     {t('skipToSection')}
                 </div>
-                <div
+                <button
+                    type="button"
                     className="toggle-button"
-                    title="Toggle sidebar"
+                    title={t('accessibility.toggleSectionNav')}
+                    aria-label={t('accessibility.toggleSectionNav')}
+                    aria-expanded={leftPaneVisible}
+                    aria-controls="section-nav-menu"
                     onClick={toggleLeftPane}
-                    onKeyDown={toggleLeftPane}
-                    tabIndex={0}
-                    aria-label="skip to section toggle"
                 >
-                    <Play className="arrow" />
-                </div>
+                    <Play className="arrow" aria-hidden="true" />
+                </button>
             </div>
 
-            <ul className="menu body-text grey5">
+            <ul id="section-nav-menu" className="menu body-text grey5">
                 {leftPaneData.map((leftPaneItem) => {
                     return (
                         <LeftPaneItem

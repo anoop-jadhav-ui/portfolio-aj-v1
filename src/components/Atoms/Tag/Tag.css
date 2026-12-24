@@ -1,5 +1,5 @@
 .tag {
-    font-size: 0.65rem !important;
+    font-size: var(--font-micro) !important;
     color: var(--grey10);
     font-weight: bold;
     background-color: var(--primary-color);

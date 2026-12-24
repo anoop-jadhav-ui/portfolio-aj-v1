@@ -7,19 +7,20 @@ interface ArticleCardProps {
     articleDetails: RecentArticle
 }
 const ArticleCard = ({ articleDetails }: ArticleCardProps) => {
-    const redirectToBlogPage = () => {
-        window.open(articleDetails.url, '_blank', 'noopener,noreferrer')
-    }
-
     return (
-        <div className="article-card" onClick={redirectToBlogPage} tabIndex={0}>
+        <a
+            className="article-card"
+            href={articleDetails.url}
+            target="_blank"
+            rel="noopener noreferrer"
+        >
             <div className="image-container">
                 {articleDetails.coverImage && (
                     <img
                         src={articleDetails.coverImage?.url}
                         width="100%"
                         height="auto"
-                        alt={articleDetails.title}
+                        alt=""
                     />
                 )}
             </div>
@@ -28,14 +29,14 @@ const ArticleCard = ({ articleDetails }: ArticleCardProps) => {
                     <div className="date">
                         {new Date(articleDetails.publishedAt).toDateString()}
                     </div>
-                    <div className="bold title">{articleDetails.title}</div>
+                    <h3 className="bold title">{articleDetails.title}</h3>
                     <div className="brief">{articleDetails.brief}</div>
                 </div>
                 <div className="primary-color explore-button">
-                    Explore <ArrowRight size="0.8125rem" />
+                    Explore <ArrowRight size="0.8125rem" aria-hidden="true" />
                 </div>
             </div>
-        </div>
+        </a>
     )
 }
 

@@ -1,5 +1,6 @@
 import React from 'react'
 import { useLocaleAlertBanner } from '../../../context/LocalAlertBannerContext'
+import DismissButton from '../DismissButton/DismissButton'
 import './LocalBanner.css'
 
 const LocalBanner = () => {
@@ -17,7 +18,7 @@ const LocalBanner = () => {
             <div className="banner-text" role="alert">
                 {message}
             </div>
-            <div className="cross" onClick={hideAlertBanner} role="button" />
+            <DismissButton onClick={hideAlertBanner} />
         </div>
     )
 }

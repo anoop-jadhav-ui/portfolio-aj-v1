@@ -69,3 +69,12 @@
         transform: scaleY(0.8);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .loader svg {
+        .red-dot,
+        .i-char {
+            animation: none;
+        }
+    }
+}

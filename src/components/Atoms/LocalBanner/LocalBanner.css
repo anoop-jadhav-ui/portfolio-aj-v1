@@ -23,34 +23,6 @@
         width: calc(100% - 2rem);
         text-align: center;
     }
-
-    .cross {
-        margin-left: 1rem;
-        position: relative;
-        height: 1rem;
-        width: 1rem;
-        cursor: pointer;
-
-        &::after {
-            content: '';
-            position: absolute;
-            width: 2px;
-            height: 100%;
-            background-color: white;
-
-            transform: translateX(0.5rem) rotate(45deg);
-        }
-
-        &::before {
-            content: '';
-            position: absolute;
-            width: 2px;
-            height: 100%;
-            background-color: white;
-
-            transform: translateX(0.5rem) rotate(-45deg);
-        }
-    }
 }
 
 .dark {

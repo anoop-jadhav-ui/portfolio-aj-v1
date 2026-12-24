@@ -1,6 +1,6 @@
 import './Header.css'
 
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
 import { DarkModeSwitch } from 'react-toggle-dark-mode'
@@ -10,18 +10,23 @@ import useScrollPosition from '../../../hooks/useScrollPosition'
 // import { ColorPickerSimple } from '../../Atoms/ColorPickerSelector/ColorPickerSelector'
 import { Logo } from '../../Atoms/Logo/Logo'
 
+const noop = () => undefined
+
 export default function Header() {
     const headerRef = useRef<HTMLDivElement>(null)
     const { darkMode, setDarkMode, isMobile } = useTheme()
     const { scrollPosition } = useScrollPosition()
     const { t } = useTranslation()
 
-    const isOverlayHeader = useMemo(() => {
+    const [isOverlayHeader, setIsOverlayHeader] = useState(false)
+
+    useEffect(() => {
         if (headerRef.current) {
-            const headerEle = headerRef.current.getBoundingClientRect()
-            return headerEle.bottom < scrollPosition
+            setIsOverlayHeader(
+                headerRef.current.getBoundingClientRect().bottom <
+                    scrollPosition
+            )
         }
-        return false
     }, [scrollPosition])
 
     const toDarkMode = () => {
@@ -53,17 +58,22 @@ export default function Header() {
                         <ColorPickerSelector />
                     </div> */}
                     <div className="menuItem">
-                        <div
+                        <button
+                            type="button"
                             className="darkModeSwitch"
-                            title="Toggle dark mode"
+                            title={t('accessibility.toggleTheme')}
+                            aria-label={t('accessibility.toggleTheme')}
+                            aria-pressed={darkMode}
+                            onClick={toDarkMode}
                         >
                             <DarkModeSwitch
                                 checked={darkMode}
-                                onChange={toDarkMode}
+                                onChange={noop}
                                 size={isMobile ? 20 : 28}
                                 sunColor="var(--primary-color)"
+                                aria-hidden="true"
                             />
-                        </div>
+                        </button>
                     </div>
                 </div>
             </div>

@@ -3,6 +3,7 @@
     font-weight: bold;
     display: flex;
     align-items: center;
+    min-height: var(--touch-target);
     color: var(--grey1);
 
     &:hover {

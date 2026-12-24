@@ -28,17 +28,21 @@ export const RecentArticleContextProvider = ({
     )
 
     useEffect(() => {
+        let cancelled = false
         ;(async () => {
             try {
                 setLoadingArticles(true)
                 const recentArticles = await getRecentArticles()
-                setRecentArticles(recentArticles)
+                if (!cancelled) setRecentArticles(recentArticles)
             } catch (e) {
                 console.error('Failed to load recent articles:', e)
             } finally {
-                setLoadingArticles(false)
+                if (!cancelled) setLoadingArticles(false)
             }
         })()
+        return () => {
+            cancelled = true
+        }
     }, [])
 
     return (

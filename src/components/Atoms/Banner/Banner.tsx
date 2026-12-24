@@ -1,5 +1,6 @@
 import React from 'react'
 import { useAlertBanner } from '../../../context/AlertBannerContext'
+import DismissButton from '../DismissButton/DismissButton'
 import './Banner.css'
 
 export type BannerStatus = 'success' | 'neutral' | 'error'
@@ -19,7 +20,7 @@ const Banner = () => {
             <div className="banner-text" role="alert">
                 {message}
             </div>
-            <div className="cross" onClick={hideAlertBanner} role="button" />
+            <DismissButton onClick={hideAlertBanner} />
         </div>
     )
 }

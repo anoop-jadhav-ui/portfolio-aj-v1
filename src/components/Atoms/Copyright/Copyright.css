@@ -32,3 +32,10 @@
         transform: scale(1.1);
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .copyright .heart {
+        animation: none;
+        -webkit-animation: none;
+    }
+}

@@ -6,7 +6,7 @@ import React, {
     useState,
 } from 'react'
 import { isMobile as isDeviceMobile } from 'react-device-detect'
-import { Color, primaryColorList } from '../helpers/color'
+import { Color, getThemeAccent, primaryColorList } from '../helpers/color'
 import usePersistState from '../hooks/usePersistState'
 
 interface ThemeContextType {
@@ -38,30 +38,16 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     }, [])
 
     useEffect(() => {
-        if (darkMode) {
-            document.querySelector('body')?.classList.add('dark')
-            document.querySelector('body')?.classList.remove('light')
-        } else {
-            document.querySelector('body')?.classList.add('light')
-            document.querySelector('body')?.classList.remove('dark')
-        }
-        console.log('color scheme', darkMode ? '🌑' : '🌞')
+        document.body.classList.toggle('dark', !!darkMode)
+        document.body.classList.toggle('light', !darkMode)
     }, [darkMode])
 
     useEffect(() => {
-        document.body.style.setProperty(
-            '--primary-color',
-            currentPrimaryColor.main
-        )
-        document.body.style.setProperty(
-            '--primary-color-dark',
-            currentPrimaryColor.dark
-        )
-        document.body.style.setProperty(
-            '--primary-color-light',
-            currentPrimaryColor.light
-        )
-    }, [currentPrimaryColor])
+        const accent = getThemeAccent(currentPrimaryColor, !!darkMode)
+        document.body.style.setProperty('--primary-color', accent.main)
+        document.body.style.setProperty('--primary-color-dark', accent.dark)
+        document.body.style.setProperty('--primary-color-light', accent.light)
+    }, [currentPrimaryColor, darkMode])
 
     return (
         <ThemeContext.Provider

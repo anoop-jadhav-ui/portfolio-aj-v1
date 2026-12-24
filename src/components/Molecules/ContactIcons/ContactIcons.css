@@ -1,4 +1,10 @@
 .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+
     svg {
         stroke: var(--primary-color);
     }

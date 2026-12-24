@@ -18,13 +18,13 @@
 
         label {
             color: var(--grey5);
-            font-size: 0.8125rem;
+            font-size: var(--font-small);
             padding-bottom: 0.25rem;
         }
 
         .error-message-label {
             padding-top: 0.25rem;
-            font-size: 0.8125rem;
+            font-size: var(--font-small);
         }
     }
 }

@@ -1,53 +1,24 @@
-import React, { useContext, useState } from 'react'
-import Banner from '../components/Atoms/Banner/Banner'
+import React, { useContext } from 'react'
+import {
+    AlertBannerState,
+    useAlertBannerState,
+} from '../hooks/useAlertBannerState'
 
-export type AlertType = 'success' | 'info' | 'error'
-
-interface LocalAlertBannerContext {
-    isAlertBannerVisible: boolean
-    type: AlertType
-    message: string
-    showAlertBanner: (type: AlertType, message: string) => void
-    hideAlertBanner: () => void
-}
-
-export const LocalAlertBannerContext =
-    React.createContext<LocalAlertBannerContext>({
-        isAlertBannerVisible: false,
-        type: 'info',
-        message: '',
-    } as LocalAlertBannerContext)
+export const LocalAlertBannerContext = React.createContext<AlertBannerState>({
+    isAlertBannerVisible: false,
+    type: 'info',
+    message: '',
+} as AlertBannerState)
 
 const LocalAlertBannerProvider = ({
     children,
 }: {
     children: React.ReactNode
 }) => {
-    const [isAlertBannerVisible, toggleAlertBannerVisibility] = useState(false)
-    const [type, setType] = useState<AlertType>('info')
-    const [message, setMessage] = useState('')
-
-    const showAlertBanner = (type: AlertType, message: string) => {
-        toggleAlertBannerVisibility(true)
-        setType(type)
-        setMessage(message)
-    }
-
-    const hideAlertBanner = () => {
-        toggleAlertBannerVisibility(false)
-    }
+    const alertBanner = useAlertBannerState()
 
     return (
-        <LocalAlertBannerContext.Provider
-            value={{
-                type,
-                message,
-                isAlertBannerVisible,
-                showAlertBanner,
-                hideAlertBanner,
-            }}
-        >
-            <Banner />
+        <LocalAlertBannerContext.Provider value={alertBanner}>
             {children}
         </LocalAlertBannerContext.Provider>
     )

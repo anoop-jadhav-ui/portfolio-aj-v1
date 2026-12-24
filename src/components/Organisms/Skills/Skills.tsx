@@ -2,6 +2,7 @@ import './Skills.css'
 
 import React from 'react'
 import { useTranslation } from 'react-i18next'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
 
 import blender from '../../../assets/skills/blender.svg'
@@ -101,10 +102,7 @@ const Skills = () => {
     return (
         <>
             <div className="skills-section-header">
-                <div className="section-title h2 bold">
-                    {sectionDetails.skills.label}
-                    {sectionDetails.skills.icon}
-                </div>
+                <SectionTitle section={sectionDetails.skills} />
             </div>
             <div className="subsection">
                 <div className="subsection-data">

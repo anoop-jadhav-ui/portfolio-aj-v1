@@ -93,15 +93,43 @@
 
         .toggle-button {
             width: 3rem;
+            min-height: var(--touch-target);
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
             top: 0;
 
+            border: 0;
+            background: var(--grey9);
+            color: inherit;
             cursor: pointer;
 
             transition: transform 300ms linear;
+        }
+    }
+
+    /* keep off-screen links out of the tab order once the pane has slid away */
+    &.closed :is(ul).menu {
+        visibility: hidden;
+        transition: visibility 0s linear 300ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .left-pane {
+        &.open {
+            animation: none;
+            transform: none;
+        }
+
+        &.closed {
+            animation: none;
+            transform: translateX(min(-14.5rem, -230.517px));
+        }
+
+        .left-pane-header-container .toggle-button {
+            transition: none;
         }
     }
 }

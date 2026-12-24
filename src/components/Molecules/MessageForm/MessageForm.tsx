@@ -2,12 +2,13 @@ import './MessageForm.css'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { LoaderCircle, SendHorizontal } from 'lucide-react'
-import React, { useState } from 'react'
+import React, { useId, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { useAlertBanner } from '../../../context/AlertBannerContext'
 import axiosInstance from '../../../helpers/axios'
+import { fieldA11y, fieldErrorId } from '../../../helpers/fieldA11y'
 import Button from '../../Atoms/Button/Button'
 
 type MessageFormType = {
@@ -24,6 +25,12 @@ const defaultValues: MessageFormType = {
 
 export const MessageForm = () => {
     const { t } = useTranslation()
+    const formId = useId()
+    const ids = {
+        name: `${formId}-name`,
+        email: `${formId}-email`,
+        message: `${formId}-message`,
+    }
 
     const messageFormSchema = z.object({
         name: z.string().min(1, {
@@ -93,47 +100,60 @@ export const MessageForm = () => {
         <form onSubmit={handleSubmit(successHandler)} noValidate>
             <div className="primary-color body-text message-form">
                 <div className="input-form-control">
-                    <label htmlFor="name">{t('inputs.fullName')}</label>
+                    <label htmlFor={ids.name}>{t('inputs.fullName')}</label>
                     <input
                         {...register('name')}
+                        {...fieldA11y(ids.name, errors.name?.message)}
                         placeholder={t('inputs.placeholders.fullName')}
-                        name="name"
-                        id="name"
+                        autoComplete="name"
                         className={errors.name ? 'highlight-error' : ''}
                     />
                     {errors.name && (
-                        <span className="error-message-label">
+                        <span
+                            id={fieldErrorId(ids.name)}
+                            role="alert"
+                            className="error-message-label"
+                        >
                             {errors.name?.message}
                         </span>
                     )}
                 </div>
                 <div className="input-form-control">
-                    <label htmlFor="email">{t('inputs.emailAddress')}</label>
+                    <label htmlFor={ids.email}>
+                        {t('inputs.emailAddress')}
+                    </label>
                     <input
                         {...register('email')}
+                        {...fieldA11y(ids.email, errors.email?.message)}
                         placeholder={t('inputs.placeholders.emailAddress')}
-                        name="email"
                         type="email"
-                        id="email"
+                        autoComplete="email"
                         className={errors.email ? 'highlight-error' : ''}
                     />
                     {errors.email && (
-                        <span className="error-message-label">
+                        <span
+                            id={fieldErrorId(ids.email)}
+                            role="alert"
+                            className="error-message-label"
+                        >
                             {errors.email?.message}
                         </span>
                     )}
                 </div>
                 <div className="input-form-control">
-                    <label htmlFor="message">{t('inputs.message')}</label>
+                    <label htmlFor={ids.message}>{t('inputs.message')}</label>
                     <textarea
                         {...register('message')}
+                        {...fieldA11y(ids.message, errors.message?.message)}
                         placeholder={t('inputs.placeholders.message')}
-                        name="message"
-                        id="message"
                         className={errors.message ? 'highlight-error' : ''}
                     />
                     {errors.message && (
-                        <span className="error-message-label">
+                        <span
+                            id={fieldErrorId(ids.message)}
+                            role="alert"
+                            className="error-message-label"
+                        >
                             {errors.message?.message}
                         </span>
                     )}

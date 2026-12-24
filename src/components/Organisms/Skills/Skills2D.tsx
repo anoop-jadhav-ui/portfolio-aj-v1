@@ -19,10 +19,10 @@ const Skills2D = () => {
                     {t('development')}
                 </div>
                 <div className="subsection-data">
-                    {development.map((skill, key) => {
+                    {development.map((skill) => {
                         return (
                             <div
-                                key={String(key)}
+                                key={skill.skillName}
                                 className="skill-bar-wrapper"
                             >
                                 <div className="skill-label grey-1 h5 bold">
@@ -42,10 +42,10 @@ const Skills2D = () => {
                     {t('design')}
                 </div>
                 <div className="subsection-data">
-                    {design.map((skill, key) => {
+                    {design.map((skill) => {
                         return (
                             <div
-                                key={String(key)}
+                                key={skill.skillName}
                                 className="skill-bar-wrapper"
                             >
                                 <div className="skill-label grey-1 h5 bold">

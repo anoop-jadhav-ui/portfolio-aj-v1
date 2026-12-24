@@ -1,15 +1,40 @@
 .project-card {
+    position: relative;
     padding: 1rem 1rem;
     border-radius: var(--border-radius);
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    cursor: pointer;
     background-color: var(--grey9);
 
     &:hover {
         background-color: var(--grey8);
+    }
+
+    &:has(.project-link) {
+        cursor: pointer;
+    }
+
+    /* the title link stretches over the card so the whole card is one target */
+    .project-link {
+        color: inherit;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--border-radius);
+        }
+
+        &:focus-visible {
+            outline: none;
+
+            &::after {
+                outline: 2px solid var(--primary-color);
+                outline-offset: 2px;
+            }
+        }
     }
 
     .tags {
@@ -20,7 +45,7 @@
         padding-top: 0.5rem;
 
         .tag {
-            font-size: 0.65rem !important;
+            font-size: var(--font-micro) !important;
             color: var(--grey10);
             font-weight: bold;
             background-color: var(--primary-color);
@@ -40,10 +65,23 @@
     .footer {
         display: flex;
         justify-content: space-between;
-        padding-top: 1rem;
+        padding-top: 0.5rem;
 
         .projectlinks {
             display: flex;
+
+            .link {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: var(--touch-target);
+                min-height: var(--touch-target);
+            }
+
+            a.link {
+                position: relative;
+                z-index: 1;
+            }
 
             .contactimg {
                 width: 1.2rem;
@@ -52,10 +90,6 @@
                     stroke: var(--primary-color-dark);
                 }
             }
-        }
-
-        .link + .link {
-            margin-left: 1rem;
         }
     }
 

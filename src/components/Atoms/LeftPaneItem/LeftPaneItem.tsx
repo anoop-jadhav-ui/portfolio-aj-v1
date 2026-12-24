@@ -1,4 +1,4 @@
-import React, { MouseEventHandler } from 'react'
+import React from 'react'
 import './LeftPaneItem.css'
 interface LeftPaneMenuItemProps {
     label: string
@@ -23,14 +23,15 @@ const LeftPaneItem = ({
         }
     }
     return (
-        <li
-            className={`left-pane-item grey3 ${isSelected && 'selected'}`}
-            onClick={
-                scrollIntoSectionView as unknown as MouseEventHandler<HTMLLIElement>
-            }
-        >
-            {icon}
-            {label}
+        <li className={`left-pane-item grey3 ${isSelected ? 'selected' : ''}`}>
+            <button
+                type="button"
+                aria-current={isSelected ? 'true' : undefined}
+                onClick={scrollIntoSectionView}
+            >
+                {icon}
+                {label}
+            </button>
         </li>
     )
 }
