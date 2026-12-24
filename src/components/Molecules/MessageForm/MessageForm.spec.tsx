@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import React from 'react'
-import { expect, it, vi, describe } from 'vitest'
+import { afterEach, expect, it, vi, describe } from 'vitest'
 import AlertBannerProvider from '../../../context/AlertBannerContext'
 import axiosInstance from '../../../helpers/axios'
 import TranslationSeed from '../../../testUtils/TranslationSeed'
@@ -18,6 +18,47 @@ const ComponentUnderTest = () => {
     )
 }
 describe('<MessageForm/>', () => {
+    afterEach(() => {
+        vi.clearAllMocks()
+    })
+
+    it('shows translated validation errors without sending an empty form', async () => {
+        render(<ComponentUnderTest />)
+
+        fireEvent.click(screen.getByRole('button', { name: /Send/i }))
+
+        expect(
+            await screen.findByText('Please enter your Full Name')
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Please enter your Email Address')
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Please enter your Message')
+        ).toBeInTheDocument()
+        expect(axiosInstance.post).not.toHaveBeenCalled()
+    })
+
+    it('rejects an invalid email before submitting', async () => {
+        render(<ComponentUnderTest />)
+        fireEvent.change(screen.getByLabelText(/Full Name/i), {
+            target: { value: 'John Doe' },
+        })
+        fireEvent.change(screen.getByLabelText(/Email Address/i), {
+            target: { value: 'not-an-email' },
+        })
+        fireEvent.change(screen.getByLabelText(/Message/i), {
+            target: { value: 'Hello, world!' },
+        })
+
+        fireEvent.click(screen.getByRole('button', { name: /Send/i }))
+
+        expect(
+            await screen.findByText('Email address must be a valid address')
+        ).toBeInTheDocument()
+        expect(axiosInstance.post).not.toHaveBeenCalled()
+    })
+
     it('shows success banner after successful submission', async () => {
         vi.spyOn(axiosInstance, 'post').mockResolvedValue({
             data: { msg: 'success' },

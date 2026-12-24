@@ -29,6 +29,25 @@ describe('<DownloadReasonForm/>', () => {
         vi.clearAllMocks()
     })
 
+    it('shows translated validation errors without starting a download', async () => {
+        render(<ComponentUnderTest />)
+
+        fireEvent.click(screen.getByRole('button', { name: /Download/i }))
+
+        expect(
+            await screen.findByText('Please enter your Full Name')
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Please enter your Email Address')
+        ).toBeInTheDocument()
+        expect(
+            screen.getByText('Please enter your Message')
+        ).toBeInTheDocument()
+        expect(axiosInstance.post).not.toHaveBeenCalled()
+        expect(mockOnDownload).not.toHaveBeenCalled()
+        expect(mockOnCloseDialog).not.toHaveBeenCalled()
+    })
+
     it('shows success banner after successful submission and close the dialog', async () => {
         vi.spyOn(axiosInstance, 'post').mockResolvedValue({
             data: { msg: 'success' },

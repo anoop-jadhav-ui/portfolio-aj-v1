@@ -18,18 +18,21 @@ Welcome to my portfolio web app, showcasing my projects, skills, and experiences
 
 ## Features
 
--   **Latest Blogs**
--   **Project Showcase**
--   **Skills and Expertise**
--   **Contact Section**
+- **Latest Blogs**
+- **Project Showcase**
+- **Skills and Expertise**
+- **Contact Section**
 
 ## Setup and Commands
+
+Use Node.js 24 LTS (24.24.0 or newer within Node 24) and Yarn Classic 1.22.19.
+Volta users automatically use the versions pinned in `package.json`.
 
 Use the following commands to work with this project:
 
 ```bash
 # Install dependencies
-$ yarn
+$ yarn install --frozen-lockfile
 
 # Run the development server
 $ yarn dev
@@ -42,7 +45,19 @@ $ yarn build
 
 # Run unit tests with coverage
 $ yarn test --coverage
+
+# Audit runtime and development dependencies
+$ yarn audit
 ```
+
+Dependency updates must keep `package.json` and `yarn.lock` together. After
+upgrading, run `yarn audit`, `yarn lint`, `yarn vitest run`, and `yarn build`.
+
+The Yarn resolutions keep all Vite consumers on the compatible Vite 7 release
+line (avoiding a Yarn Classic linking error) and patch the `parse5` dependency
+used only by `vitest-preview`'s jsdom type definitions. Those definitions use
+the unchanged `Token.Location` type; runtime HTML parsing uses jsdom's own
+patched dependency.
 
 ## Blog articles
 

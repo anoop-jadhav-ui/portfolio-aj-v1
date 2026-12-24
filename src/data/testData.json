@@ -7,6 +7,7 @@
         "getInTouch": true,
         "hobbies": false,
         "overview": true,
+        "portfolioData": false,
         "projects": true,
         "recentArticles": true,
         "skills": true,
@@ -158,7 +159,7 @@
             "priority": 999,
             "projectName": "NextJs Portfolio App",
             "status": "In Progress",
-            "tags": ["Next Js", "Firebase", null, null, "Typescript"],
+            "tags": ["Next Js", "Firebase", "Typescript"],
             "url": "https://portfolio-next-snowy.vercel.app/"
         }
     ],
