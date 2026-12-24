@@ -1,80 +1,118 @@
+/* Fades in after a short delay so near-instant loads never flash a placeholder. */
 .loader {
-    padding: 3rem;
-    padding-top: 6rem;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    gap: 2rem;
 
-    &.fullscreen {
-        background: var(--grey10);
-        width: 100%;
-        height: 100vh;
-        z-index: 10;
-        position: fixed;
-        top: 0;
-        left: 0;
-        padding-top: 0;
+    opacity: 0;
+    animation: loader-appear 250ms ease-out 200ms forwards;
+
+    .loader-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
-    svg {
-        width: 100%;
-        .red-dot {
-            animation: bounce 1s infinite;
-        }
-        .i-char {
-            transform-origin: 50% 100%;
-            animation: bouncePlatform 1s infinite;
-        }
+    .skeleton {
+        background-color: var(--grey9);
+        background-image: linear-gradient(
+            90deg,
+            transparent 25%,
+            var(--grey8) 50%,
+            transparent 75%
+        );
+        background-size: 200% 100%;
+        background-repeat: no-repeat;
+        animation: loader-shimmer 1.6s ease-in-out infinite;
     }
 
-    .loading-text {
+    .loader-circle {
         width: 100%;
-        font-weight: bold;
-        color: var(--grey1);
-        position: relative;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
 
-        & .secondary {
-            font-weight: normal;
-            font-size: 0.9em;
-            color: var(--primary-color);
-        }
+    .loader-block {
+        width: 100%;
+        height: 2.5rem;
+        border-radius: var(--border-radius);
     }
 }
 
-@keyframes bounce {
-    0%,
-    20%,
-    50%,
-    80%,
-    100% {
-        transform: translateY(0);
+/* The hero column is narrow; the section below spans the full content width.
+   The large gap mirrors the spacing between real sections. */
+.loader-profile {
+    width: 100%;
+    gap: 6rem;
+
+    .loader-hero {
+        width: min(16rem, 70%);
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
     }
-    40% {
-        transform: translateY(-16px);
+
+    .loader-section {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
     }
-    60% {
-        transform: translateY(-10px);
+
+    .loader-heading {
+        width: min(14rem, 60%);
+        height: 2.25rem;
+        border-radius: var(--border-radius);
+    }
+
+    .loader-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: 1rem;
+    }
+
+    .loader-card {
+        height: 14rem;
+        border-radius: var(--border-radius);
     }
 }
 
-@keyframes bouncePlatform {
-    0%,
-    40%,
-    50%,
-    80%,
-    100% {
-        transform: scaleY(1);
+.loader-panel .loader-block {
+    height: 18rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-small);
+    color: var(--grey5);
+}
+
+@keyframes loader-appear {
+    to {
+        opacity: 1;
     }
-    60% {
-        transform: scaleY(0.8);
+}
+
+@keyframes loader-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+    to {
+        background-position: -200% 0;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loader svg {
-        .red-dot,
-        .i-char {
+    .loader {
+        opacity: 1;
+        animation: none;
+
+        .skeleton {
             animation: none;
+            background-image: none;
         }
     }
 }

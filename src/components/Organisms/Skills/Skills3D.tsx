@@ -16,10 +16,7 @@ const Skills3D = () => {
     return (
         <Suspense
             fallback={
-                <Loader
-                    isFullScreen={false}
-                    message={t('loadingSkillsModel')}
-                />
+                <Loader variant="panel" message={t('loadingSkillsModel')} />
             }
         >
             <div className="subsection skills-content">
