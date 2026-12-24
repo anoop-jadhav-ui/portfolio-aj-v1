@@ -26,8 +26,7 @@ const ColorPickerSelector = () => {
     const onColorSelection: React.MouseEventHandler<HTMLUListElement> = (
         evt
     ) => {
-        // @ts-ignore
-        const newMainColor = evt.target.dataset.key
+        const newMainColor = (evt.target as HTMLElement).dataset.key
         const newColor = primaryColorList.find(
             (color) => color.main === newMainColor
         )

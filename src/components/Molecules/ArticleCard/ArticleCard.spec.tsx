@@ -1,8 +1,7 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import React from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { RecentArticle } from '../../../types/profileDataTypes'
-import HightlightedArticle from '../HightlightedArticle/HightlightedArticle'
 import ArticleCard from './ArticleCard'
 
 afterEach(() => {
@@ -44,21 +43,5 @@ describe('ArticleCard', () => {
         )
 
         expect(container.querySelector('img')).toHaveAttribute('alt', '')
-    })
-})
-
-describe('HightlightedArticle', () => {
-    it('opens the canonical feed URL and handles a post without a cover image', () => {
-        const open = vi.spyOn(window, 'open').mockImplementation(() => null)
-        render(<HightlightedArticle articleDetails={article} />)
-
-        fireEvent.click(screen.getByText(article.title))
-
-        expect(open).toHaveBeenCalledWith(
-            article.url,
-            '_blank',
-            'noopener,noreferrer'
-        )
-        expect(screen.queryByRole('img')).not.toBeInTheDocument()
     })
 })

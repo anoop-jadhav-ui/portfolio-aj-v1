@@ -30,8 +30,8 @@ const ProjectCard = ({
                     )}
                 </h3>
                 <div className="tags">
-                    {projectDetails.tags?.map((ele, index) => {
-                        return <Tag label={ele} key={String(index)} />
+                    {projectDetails.tags?.map((ele) => {
+                        return <Tag label={ele} key={ele} />
                     })}
                 </div>
                 <div className="description">{projectDetails.description}</div>

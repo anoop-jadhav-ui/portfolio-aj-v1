@@ -23,10 +23,10 @@ function Projects() {
         <>
             <SectionTitle section={sectionDetails.projects} />
             <div className="subsection project-section-body">
-                {sortedProjects.map((projectDetails, index) => {
+                {sortedProjects.map((projectDetails) => {
                     return (
                         <ProjectCard
-                            key={String(index)}
+                            key={projectDetails.projectName}
                             projectDetails={projectDetails}
                         />
                     )

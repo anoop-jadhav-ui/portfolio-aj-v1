@@ -15,9 +15,12 @@ function Education() {
         <>
             <SectionTitle section={sectionDetails.education} />
             <div className="subsection education-content">
-                {education.map((educationDetail, key) => {
+                {education.map((educationDetail) => {
                     return (
-                        <div className="subsection-wrappers" key={String(key)}>
+                        <div
+                            className="subsection-wrappers"
+                            key={`${educationDetail.institute}-${educationDetail.type}`}
+                        >
                             <div className="subsection-title uppercase body-text grey5 letterspacing-1">
                                 {educationDetail.type}
                             </div>

@@ -19,36 +19,32 @@ const Certifications = () => {
         <>
             <SectionTitle section={sectionDetails.certifications} />
             <div className="subsection certifications-content">
-                {certifications.map(
-                    (certificateDetail: CertificateDetails, key: number) => {
-                        return (
-                            <div className="subsection-data" key={String(key)}>
-                                <h3
-                                    className="grey1 bold h3"
-                                    data-testid="name"
+                {certifications.map((certificateDetail: CertificateDetails) => {
+                    return (
+                        <div
+                            className="subsection-data"
+                            key={certificateDetail.name}
+                        >
+                            <h3 className="grey1 bold h3" data-testid="name">
+                                {certificateDetail.name}
+                            </h3>
+                            <div className="primary-color default-text">
+                                <a
+                                    href={certificateDetail.urlToCertificate}
+                                    target="_Blank"
+                                    rel="noopener noreferrer"
+                                    className="certificate-link"
                                 >
-                                    {certificateDetail.name}
-                                </h3>
-                                <div className="primary-color default-text">
-                                    <a
-                                        href={
-                                            certificateDetail.urlToCertificate
-                                        }
-                                        target="_Blank"
-                                        rel="noopener noreferrer"
-                                        className="certificate-link"
-                                    >
-                                        {t('viewCertification')}
-                                        <ExternalLink size="1rem" />
-                                    </a>
-                                </div>
-                                <div className="grey-1 body-text summary-text">
-                                    {certificateDetail.summary}
-                                </div>
+                                    {t('viewCertification')}
+                                    <ExternalLink size="1rem" />
+                                </a>
                             </div>
-                        )
-                    }
-                )}
+                            <div className="grey-1 body-text summary-text">
+                                {certificateDetail.summary}
+                            </div>
+                        </div>
+                    )
+                })}
             </div>
         </>
     )

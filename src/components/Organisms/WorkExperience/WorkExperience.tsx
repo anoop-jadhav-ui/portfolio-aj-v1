@@ -56,7 +56,7 @@ const WorkExperience = () => {
                 {calculatedExperience.map((experienceDetail, key) => {
                     return (
                         <div
-                            key={String(key)}
+                            key={`${experienceDetail.name}-${experienceDetail.fromDate}`}
                             className="subsection-data stepper"
                         >
                             <div className="stepper-icon">

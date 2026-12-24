@@ -32,10 +32,10 @@ function RecentArticles() {
                         <>
                             <div className="subsection">
                                 <div className="recent-articles-grid">
-                                    {topRecentArticles.map((article, index) => {
+                                    {topRecentArticles.map((article) => {
                                         return (
                                             <ArticleCard
-                                                key={String(index)}
+                                                key={article.url}
                                                 articleDetails={article}
                                             />
                                         )

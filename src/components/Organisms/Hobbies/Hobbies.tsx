@@ -14,9 +14,9 @@ function Hobbies() {
         <>
             <SectionTitle section={sectionDetails.hobbies} />
             <div className="subsection">
-                {hobbies.map((hobby, key) => {
+                {hobbies.map((hobby) => {
                     return (
-                        <div className="subsection-data" key={String(key)}>
+                        <div className="subsection-data" key={hobby.name}>
                             <h3 className="h3 grey1 bold">{hobby.name}</h3>
                             <div className="mt-2 grey-1 body-text">
                                 {hobby.summary}
