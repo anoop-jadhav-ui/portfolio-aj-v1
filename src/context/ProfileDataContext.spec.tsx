@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import React, { StrictMode } from 'react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import LandingPage from '../components/Pages/LandingPage/LandingPage'
@@ -12,19 +12,22 @@ import {
 } from './ProfileDataContext'
 
 vi.mock('../helpers/fetchProfileData')
-vi.mock('./ThemeContext', () => ({
-    useTheme: () => ({ isMobile: false }),
-}))
 vi.mock('../components/Molecules/Header/Header', () => ({
     default: () => <header>Portfolio header</header>,
 }))
-vi.mock('../components/Molecules/LeftPane/LeftPane', () => ({
-    default: () => <nav>Profile sections</nav>,
-}))
+const projectsChunk = vi.hoisted(() => Promise.withResolvers<void>())
+vi.mock('../components/Organisms/Projects/Projects', async () => {
+    await projectsChunk.promise
+    return { default: () => <h2>Projects ready</h2> }
+})
 vi.mock('../components/Organisms/Summary/Summary', () => ({
     default: () => {
         const { profileData } = useProfileDataContext()
-        return <h1>{profileData.overview.summary}</h1>
+        return (
+            <section className="summary">
+                <h1>{profileData.overview.summary}</h1>
+            </section>
+        )
     },
 }))
 
@@ -51,6 +54,8 @@ const Page = () => (
 
 afterEach(() => {
     vi.clearAllMocks()
+    vi.unstubAllGlobals()
+    sessionStorage.clear()
 })
 
 describe('profile loading', () => {
@@ -74,9 +79,64 @@ describe('profile loading', () => {
             })
         ).toBeInTheDocument()
         expect(screen.queryByRole('status')).not.toBeInTheDocument()
-        expect(screen.getByRole('navigation')).toHaveTextContent(
-            'Profile sections'
+        expect(screen.getByRole('navigation')).toBeInTheDocument()
+    })
+
+    it('preserves the same skeleton while an enabled section chunk is pending', async () => {
+        const request = Promise.withResolvers<ProfileData>()
+        vi.mocked(fetchProfileData).mockReturnValueOnce(request.promise)
+        render(<Page />)
+        const skeleton = screen.getByRole('status')
+
+        await act(async () =>
+            request.resolve({
+                ...profile,
+                appFeatureAvailability: {
+                    ...profile.appFeatureAvailability,
+                    projects: true,
+                },
+            })
         )
+
+        expect(screen.getByRole('status')).toBe(skeleton)
+        expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+
+        await act(async () => projectsChunk.resolve())
+        expect(await screen.findByText('Projects ready')).toBeInTheDocument()
+        expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    })
+
+    it('closes mobile navigation after section selection or Escape', async () => {
+        vi.stubGlobal(
+            'matchMedia',
+            vi.fn((query: string) => ({
+                matches: query === '(max-width: 768px)',
+            }))
+        )
+        vi.mocked(fetchProfileData).mockResolvedValueOnce(profile)
+        render(<Page />)
+        await screen.findByRole('heading')
+        const section = document.querySelector('.summary')!
+        const scrollIntoView = vi.fn()
+        section.scrollIntoView = scrollIntoView
+        const toggle = screen.getByRole('button', {
+            name: 'Section navigation',
+        })
+
+        fireEvent.click(toggle)
+        expect(toggle).toHaveAttribute('aria-expanded', 'true')
+        const sectionButton = document.querySelector<HTMLButtonElement>(
+            '#section-nav-menu button'
+        )!
+        fireEvent.click(sectionButton)
+        expect(scrollIntoView).toHaveBeenCalledOnce()
+        expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        expect(toggle).toHaveFocus()
+
+        fireEvent.click(toggle)
+        fireEvent.keyDown(sectionButton, { key: 'Escape' })
+        expect(toggle).toHaveAttribute('aria-expanded', 'false')
+        expect(toggle).toHaveFocus()
     })
 
     it('ignores a stale request from a cleaned-up effect in Strict Mode', async () => {

@@ -1,27 +1,41 @@
-.skeleton {
-    min-height: 300px;
-    background: linear-gradient(
-        45deg,
-        var(--grey9) 25%,
-        var(--grey8) 50%,
-        var(--grey9) 75%
-    );
-    background-size: 200% 100%;
-    border-radius: var(--border-radius);
-    animation: shimmer 1.5s infinite;
-}
+.article-card.article-skeleton {
+    cursor: default;
 
-@keyframes shimmer {
-    0% {
-        background-position: -200% 0;
+    &:hover {
+        background-color: var(--grey9);
     }
-    100% {
-        background-position: 200% 0;
-    }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .skeleton {
-        animation: none;
+    .image-container,
+    :is(.date, .title, .brief, .explore-button)::after {
+        background-color: var(--grey8);
+    }
+
+    :is(.date, .title, .brief, .explore-button)::after {
+        content: '';
+        display: block;
+        border-radius: var(--border-radius);
+        height: 0.65em;
+        margin-block: 0.425em;
+        width: 100%;
+    }
+
+    .date::after {
+        width: 45%;
+    }
+
+    .title::after {
+        box-shadow: 0 1lh var(--grey8);
+        width: 82%;
+    }
+
+    .brief::after {
+        box-shadow:
+            0 1lh var(--grey8),
+            0 2lh var(--grey8);
+        width: 92%;
+    }
+
+    .explore-button::after {
+        width: 30%;
     }
 }

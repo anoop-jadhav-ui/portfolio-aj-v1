@@ -1,7 +1,7 @@
 import './LeftPane.css'
 
 import { Play } from 'lucide-react'
-import React from 'react'
+import React, { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { useSectionInViewContext } from '../../../context/SectionInViewContext'
@@ -16,29 +16,34 @@ const LeftPane = () => {
         'leftPaneVisibility',
         false
     )
+    const toggleRef = useRef<HTMLButtonElement>(null)
 
-    const toggleLeftPane = () => {
-        setLeftPaneVisibility(!leftPaneVisible)
+    const closeLeftPane = () => {
+        setLeftPaneVisibility(false)
+        toggleRef.current?.focus({ preventScroll: true })
     }
 
     return (
-        <div
-            className={`left-pane position-fixed ${
-                leftPaneVisible ? 'open' : 'closed'
-            }`}
+        <nav
+            aria-label={t('accessibility.toggleSectionNav')}
+            className={`left-pane ${leftPaneVisible ? 'open' : 'closed'}`}
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && leftPaneVisible) closeLeftPane()
+            }}
         >
             <div className="left-pane-header-container">
                 <div className="left-pane-header bold">
                     {t('skipToSection')}
                 </div>
                 <button
+                    ref={toggleRef}
                     type="button"
                     className="toggle-button"
                     title={t('accessibility.toggleSectionNav')}
                     aria-label={t('accessibility.toggleSectionNav')}
                     aria-expanded={leftPaneVisible}
                     aria-controls="section-nav-menu"
-                    onClick={toggleLeftPane}
+                    onClick={() => setLeftPaneVisibility(!leftPaneVisible)}
                 >
                     <Play className="arrow" aria-hidden="true" />
                 </button>
@@ -55,11 +60,19 @@ const LeftPane = () => {
                             }
                             sectionClass={leftPaneItem.class}
                             icon={leftPaneItem.icon}
+                            onNavigate={() => {
+                                if (
+                                    window.matchMedia('(max-width: 768px)')
+                                        .matches
+                                ) {
+                                    closeLeftPane()
+                                }
+                            }}
                         />
                     )
                 })}
             </ul>
-        </div>
+        </nav>
     )
 }
 

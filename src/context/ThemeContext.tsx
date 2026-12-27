@@ -1,10 +1,4 @@
-import React, {
-    createContext,
-    ReactNode,
-    useContext,
-    useEffect,
-    useState,
-} from 'react'
+import React, { createContext, ReactNode, useContext, useEffect } from 'react'
 import { isMobile as isDeviceMobile } from 'react-device-detect'
 import { Color, getThemeAccent, primaryColorList } from '../helpers/color'
 import usePersistState from '../hooks/usePersistState'
@@ -31,12 +25,6 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     )
 
     const [darkMode, setDarkMode] = usePersistState<boolean>('darkMode', true)
-    const [isMobile, setIsMobile] = useState<boolean>(false)
-
-    useEffect(() => {
-        setIsMobile(isDeviceMobile)
-    }, [])
-
     useEffect(() => {
         document.body.classList.toggle('dark', !!darkMode)
         document.body.classList.toggle('light', !darkMode)
@@ -54,7 +42,7 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
             value={{
                 darkMode: !!darkMode,
                 setDarkMode,
-                isMobile,
+                isMobile: isDeviceMobile,
                 currentPrimaryColor,
                 setPrimaryColor,
             }}

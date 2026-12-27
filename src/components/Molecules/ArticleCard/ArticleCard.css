@@ -46,12 +46,7 @@
             padding-top: 0.25rem;
             font-size: 1.25rem;
             font-weight: bold;
-
-            /* display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-
-            overflow: hidden; */
+            min-height: calc(2lh + 0.25rem);
         }
         .brief {
             display: none;
@@ -76,6 +71,7 @@
         .article-content .brief {
             display: block;
             padding-top: 0.25rem;
+            min-height: calc(3lh + 0.25rem);
         }
     }
 }
