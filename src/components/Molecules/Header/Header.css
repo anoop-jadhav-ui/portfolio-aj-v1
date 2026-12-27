@@ -100,15 +100,30 @@
     background-color: var(--grey9);
 }
 
-/* Mobile */
-@media (max-width: 425px) {
-    .header.overlayHeader {
-        padding: 0rem;
+@media (max-width: 768px) {
+    .header {
         top: 0;
         border-radius: 0;
-    }
+        transition:
+            background-color 150ms ease-in,
+            backdrop-filter 150ms ease-in;
 
-    .header .header-wrapper .menu {
-        gap: 1.5rem;
+        .header-wrapper {
+            padding-block: 0.5rem;
+            column-gap: 0.5rem;
+
+            .menu {
+                gap: clamp(0.25rem, 2vw, 1rem);
+            }
+
+            .menu .menuItem .darkModeSwitch svg {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        &.overlayHeader {
+            padding-inline: 0;
+        }
     }
 }
