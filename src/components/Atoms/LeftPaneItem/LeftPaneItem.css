@@ -24,7 +24,8 @@
     }
 
     svg {
-        width: 1rem;
-        height: 1rem;
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
     }
 }

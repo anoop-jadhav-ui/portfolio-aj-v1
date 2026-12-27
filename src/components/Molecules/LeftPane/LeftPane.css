@@ -71,15 +71,40 @@
 
 @media (max-width: 768px) {
     .left-pane {
+        --pane-width: 12.5rem;
+
+        top: min(10rem, 20dvh);
         left: max(0.75rem, env(safe-area-inset-left));
         width: min(var(--pane-width), calc(100% - 1.5rem));
         border: 1px solid var(--grey8);
         border-radius: var(--border-radius);
         transition: none;
 
+        .left-pane-header {
+            align-self: center;
+            padding: 0 0 0 0.5rem;
+            font-size: 14px;
+        }
+
         .toggle-button {
             border-radius: var(--border-radius);
             transition: none;
+        }
+
+        .menu {
+            gap: 0;
+            max-height: calc(100dvh - min(10rem, 20dvh) - 5rem);
+            padding: 0 0.5rem 0.25rem;
+        }
+
+        .left-pane-item {
+            font-size: 14px;
+        }
+
+        .left-pane-item button {
+            gap: 0.5rem;
+            min-height: 40px;
+            line-height: 1.3;
         }
 
         &.closed {
