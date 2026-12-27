@@ -1,10 +1,11 @@
 import './MainBody.css'
 
-import React, { lazy, Suspense } from 'react'
+import React, { lazy, Suspense, useDeferredValue } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import Loader from '../../Atoms/Loader/Loader'
 import Header from '../Header/Header'
+import LeftPane from '../LeftPane/LeftPane'
 
 const Skills = lazy(() => import('../../Organisms/Skills/Skills'))
 const Summary = lazy(() => import('../../Organisms/Summary/Summary'))
@@ -30,9 +31,12 @@ export interface SectionProps {
 const MainBody = () => {
     const {
         profileData: { appFeatureAvailability },
+        leftPaneData,
         isLoadingProfile,
     } = useProfileDataContext()
     const { t } = useTranslation()
+    // Keep the mounted skeleton while the first render of the lazy sections suspends.
+    const showLoadingProfile = useDeferredValue(isLoadingProfile)
 
     const {
         projects,
@@ -46,27 +50,28 @@ const MainBody = () => {
         skills,
     } = appFeatureAvailability
 
-    const loadingProfile = <Loader message={t('loadingProfile')} />
-
     return (
         <div className="main-body">
             <Header />
-            {isLoadingProfile ? (
-                loadingProfile
-            ) : (
-                <Suspense fallback={loadingProfile}>
-                    <Summary />
-                    {recentArticles && <RecentArticles />}
-                    {projects && <Projects />}
-                    {experience && <WorkExperience />}
-                    {skills && <Skills />}
-                    {education && <Education />}
-                    {certifications && <Certifications />}
-                    {hobbies && <Hobbies />}
-                    {getInTouch && <GetInTouch />}
-                    {contactDetails && <Contact />}
-                </Suspense>
-            )}
+            <Suspense fallback={<Loader message={t('loadingProfile')} />}>
+                {showLoadingProfile ? (
+                    <Loader message={t('loadingProfile')} />
+                ) : (
+                    <>
+                        {leftPaneData.length > 0 && <LeftPane />}
+                        <Summary />
+                        {recentArticles && <RecentArticles />}
+                        {projects && <Projects />}
+                        {experience && <WorkExperience />}
+                        {skills && <Skills />}
+                        {education && <Education />}
+                        {certifications && <Certifications />}
+                        {hobbies && <Hobbies />}
+                        {getInTouch && <GetInTouch />}
+                        {contactDetails && <Contact />}
+                    </>
+                )}
+            </Suspense>
         </div>
     )
 }

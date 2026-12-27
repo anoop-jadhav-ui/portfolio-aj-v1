@@ -5,21 +5,27 @@ interface LeftPaneMenuItemProps {
     isSelected: boolean
     sectionClass: string
     icon: React.ReactNode
+    onNavigate: () => void
 }
 const LeftPaneItem = ({
     label,
     isSelected,
     sectionClass,
     icon,
+    onNavigate,
 }: LeftPaneMenuItemProps) => {
     const scrollIntoSectionView = (): void => {
-        const element = document.getElementsByClassName(`${sectionClass}`)
-        if (element[0]) {
-            element[0].scrollIntoView({
-                behavior: 'smooth',
+        const element = document.getElementsByClassName(sectionClass)[0]
+        if (element) {
+            element.scrollIntoView({
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                    .matches
+                    ? 'instant'
+                    : 'smooth',
                 block: 'start',
                 inline: 'nearest',
             })
+            onNavigate()
         }
     }
     return (

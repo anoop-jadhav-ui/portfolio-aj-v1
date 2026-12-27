@@ -22,7 +22,7 @@ export const useRecentArticleContext = () => useContext(RecentArticleContext)
 export const RecentArticleContextProvider = ({
     children,
 }: RecentArticleContextProps) => {
-    const [isLoadingArticles, setLoadingArticles] = useState(false)
+    const [isLoadingArticles, setLoadingArticles] = useState(true)
     const [recentArticles, setRecentArticles] = useState<Array<RecentArticle>>(
         []
     )
@@ -31,7 +31,6 @@ export const RecentArticleContextProvider = ({
         let cancelled = false
         ;(async () => {
             try {
-                setLoadingArticles(true)
                 const recentArticles = await getRecentArticles()
                 if (!cancelled) setRecentArticles(recentArticles)
             } catch (e) {

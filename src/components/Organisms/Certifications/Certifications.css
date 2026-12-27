@@ -7,15 +7,30 @@
             margin-top: 0;
         }
 
-        .summary-text {
-            padding-top: 0.5rem;
-        }
-
         .certificate-link {
             display: inline-flex;
             gap: 0.5rem;
             align-items: center;
             min-height: var(--touch-target);
+            color: inherit;
+
+            svg {
+                flex: none;
+                width: 1.75rem;
+                height: 1.75rem;
+                padding: 0.375rem;
+                border-radius: var(--border-radius);
+                background-color: var(--grey9);
+                color: var(--primary-color);
+            }
+
+            &:is(:hover, :focus-visible) svg {
+                background-color: var(--grey8);
+            }
+        }
+
+        .certificate-issuer {
+            color: var(--grey5);
         }
     }
 }
@@ -24,11 +39,10 @@
 @media (max-width: 768px) {
     .certifications-content {
         grid-template-columns: 1fr;
+        row-gap: 1.25rem;
 
-        .subsection-data {
-            &:nth-child(2) {
-                margin-top: 2rem;
-            }
+        .subsection-data + .subsection-data {
+            margin-top: 0;
         }
     }
 }

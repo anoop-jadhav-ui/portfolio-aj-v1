@@ -62,6 +62,9 @@ patched dependency.
 ## Profile data
 
 Production waits for the Firebase profile before rendering profile content.
+The landing page keeps its hero placeholder in place until the profile and
+enabled section components are ready. The section navigation then becomes
+available as a left sidebar on desktop and a compact drawer on mobile.
 If the request fails or the snapshot is empty, the app logs the failure and
 displays `src/data/testData.json` instead. Development uses this local snapshot
 without calling Firebase. The snapshot was refreshed from Firebase on

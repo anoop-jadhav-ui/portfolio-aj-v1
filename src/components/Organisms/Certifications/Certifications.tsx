@@ -2,7 +2,6 @@ import './Certifications.css'
 
 import { ExternalLink } from 'lucide-react'
 import React from 'react'
-import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { CertificateDetails } from '../../../types/profileDataTypes'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
@@ -13,8 +12,6 @@ const Certifications = () => {
     const {
         profileData: { certifications },
     } = useProfileDataContext()
-    const { t } = useTranslation()
-
     return (
         <>
             <SectionTitle section={sectionDetails.certifications} />
@@ -26,20 +23,20 @@ const Certifications = () => {
                             key={certificateDetail.name}
                         >
                             <h3 className="grey1 bold h3" data-testid="name">
-                                {certificateDetail.name}
-                            </h3>
-                            <div className="primary-color default-text">
                                 <a
                                     href={certificateDetail.urlToCertificate}
-                                    target="_Blank"
+                                    target="_blank"
                                     rel="noopener noreferrer"
                                     className="certificate-link"
                                 >
-                                    {t('viewCertification')}
-                                    <ExternalLink size="1rem" />
+                                    <span>{certificateDetail.name}</span>
+                                    <ExternalLink
+                                        size="1rem"
+                                        aria-hidden="true"
+                                    />
                                 </a>
-                            </div>
-                            <div className="grey-1 body-text summary-text">
+                            </h3>
+                            <div className="body-text certificate-issuer">
                                 {certificateDetail.summary}
                             </div>
                         </div>
