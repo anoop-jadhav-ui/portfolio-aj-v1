@@ -44,18 +44,21 @@ afterEach(() => {
 })
 
 describe('profile summary emphasis', () => {
-    it('preserves Firebase markup and highlights the selected expertise phrase', () => {
-        renderSummary()
+    it('preserves the role and experience highlights without adding expertise emphasis', () => {
+        const { container } = renderSummary()
 
         expect(screen.getByText('UX Engineer').tagName).toBe('SPAN')
-        expect(screen.getByText(expertise).tagName).toBe('SPAN')
         expect(screen.getByText(/^\d+ years$/).tagName).toBe('SPAN')
+        expect(container.querySelector('.summary-text')).toHaveTextContent(
+            expertise
+        )
+        expect(container.querySelectorAll('.summary-text span')).toHaveLength(2)
         expect(
             screen.queryByText('{totalYearsOfExperience}')
         ).not.toBeInTheDocument()
     })
 
-    it('does not nest highlights when Firebase already includes the emphasis', () => {
+    it('preserves emphasis explicitly included in the profile', () => {
         const { container } = renderSummary(
             `Experience in <span><strong>${expertise}</strong></span>.`
         )
@@ -64,7 +67,7 @@ describe('profile summary emphasis', () => {
         expect(screen.getByText(expertise).closest('span')).not.toBeNull()
     })
 
-    it('keeps sanitizing Firebase HTML before adding presentation-only emphasis', () => {
+    it('keeps sanitizing profile HTML', () => {
         const { container } = renderSummary(
             `Experience in ${expertise}. <script>alert('unsafe')</script><img src="x" onerror="alert('unsafe')" />`
         )
@@ -73,6 +76,8 @@ describe('profile summary emphasis', () => {
         expect(
             container.querySelector('.summary-text img')
         ).not.toHaveAttribute('onerror')
-        expect(screen.getByText(expertise).tagName).toBe('SPAN')
+        expect(container.querySelector('.summary-text')).toHaveTextContent(
+            expertise
+        )
     })
 })

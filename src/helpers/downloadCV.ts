@@ -1,17 +1,10 @@
-import { getDownloadURL, ref } from 'firebase/storage'
 import { downloadFile } from './downloadFile'
-import firebaseStorage from './firebaseStorage'
-
-const pathReference = ref(
-    firebaseStorage,
-    `resume/${import.meta.env.VITE_RESUME_FILENAME}`
-)
 
 export const getCVUrl = async () => {
-    return await getDownloadURL(pathReference)
+    return `${import.meta.env.BASE_URL}resume/Resume-AnoopJadhav.pdf`
 }
 
 export const downloadCV = async () => {
-    const url = await getDownloadURL(pathReference)
+    const url = await getCVUrl()
     downloadFile(url, 'ResumeAnoopJadhav.pdf')
 }

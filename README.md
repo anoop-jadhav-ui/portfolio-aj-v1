@@ -70,6 +70,12 @@ displays `src/data/testData.json` instead. Development uses this local snapshot
 without calling Firebase. The snapshot was refreshed from Firebase on
 2026-12-24; update it alongside future profile edits to keep offline content current.
 
+## Résumé
+
+The site serves `public/resume/Resume-AnoopJadhav.pdf` from the build. Replace
+that file and redeploy to update the résumé. The download form still sends its
+message through the mail API before starting the download.
+
 ## Blog articles
 
 Articles are fetched from the blog's public RSS feed at build time, not through
