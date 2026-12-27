@@ -71,17 +71,11 @@
 
 @media (max-width: 768px) {
     .left-pane {
-        top: auto;
-        bottom: max(0.75rem, env(safe-area-inset-bottom));
         left: max(0.75rem, env(safe-area-inset-left));
         width: min(var(--pane-width), calc(100% - 1.5rem));
         border: 1px solid var(--grey8);
         border-radius: var(--border-radius);
         transition: none;
-
-        .menu {
-            max-height: max(4rem, calc(100dvh - 10rem));
-        }
 
         .toggle-button {
             border-radius: var(--border-radius);
