@@ -23,6 +23,20 @@ Welcome to my portfolio web app, showcasing my projects, skills, and experiences
 - **Skills and Expertise**
 - **Contact Section**
 
+## Portfolio design
+
+The redesigned interface uses a dark gallery layout with oversized Archivo
+typography, warm orange accents, illustrated project panels, expandable career
+entries, and responsive navigation. The light theme remains available.
+UI UX Pro Max supplied the design and accessibility guidance:
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.
+
+Project artwork is illustrative, not a screenshot of the linked application.
+The portrait, profile data, article feed, contact form, and CV download flow
+remain connected to their existing sources. Profile feature toggles control
+the visible sections and navigation. The Archivo variable font is self-hosted
+in `public/fonts/`; its license is included alongside it.
+
 ## Setup and Commands
 
 Use Node.js 24 LTS (24.24.0 or newer within Node 24) and Yarn Classic 1.22.19.

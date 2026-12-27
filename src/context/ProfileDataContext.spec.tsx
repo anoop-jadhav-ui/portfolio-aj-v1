@@ -1,15 +1,13 @@
 import { act, render, screen } from '@testing-library/react'
 import React, { StrictMode } from 'react'
+import { MemoryRouter } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import LandingPage from '../components/Pages/LandingPage/LandingPage'
 import { initialProfileData } from '../helpers/defaultValues'
 import fetchProfileData from '../helpers/fetchProfileData'
 import TranslationSeed from '../testUtils/TranslationSeed'
 import { ProfileData } from '../types/profileDataTypes'
-import {
-    ProfileDataContextProvider,
-    useProfileDataContext,
-} from './ProfileDataContext'
+import { ProfileDataContextProvider } from './ProfileDataContext'
 
 vi.mock('../helpers/fetchProfileData')
 vi.mock('./ThemeContext', () => ({
@@ -18,14 +16,8 @@ vi.mock('./ThemeContext', () => ({
 vi.mock('../components/Molecules/Header/Header', () => ({
     default: () => <header>Portfolio header</header>,
 }))
-vi.mock('../components/Molecules/LeftPane/LeftPane', () => ({
-    default: () => <nav>Profile sections</nav>,
-}))
-vi.mock('../components/Organisms/Summary/Summary', () => ({
-    default: () => {
-        const { profileData } = useProfileDataContext()
-        return <h1>{profileData.overview.summary}</h1>
-    },
+vi.mock('../components/Molecules/DownloadCVButton/DownloadCVButton', () => ({
+    default: () => null,
 }))
 
 const profile: ProfileData = {
@@ -43,9 +35,11 @@ const profile: ProfileData = {
 
 const Page = () => (
     <TranslationSeed>
-        <ProfileDataContextProvider>
-            <LandingPage />
-        </ProfileDataContextProvider>
+        <MemoryRouter>
+            <ProfileDataContextProvider>
+                <LandingPage />
+            </ProfileDataContextProvider>
+        </MemoryRouter>
     </TranslationSeed>
 )
 
@@ -69,14 +63,10 @@ describe('profile loading', () => {
         await act(async () => request.resolve(profile))
 
         expect(
-            await screen.findByRole('heading', {
-                name: profile.overview.summary,
-            })
+            await screen.findByText(profile.overview.summary)
         ).toBeInTheDocument()
         expect(screen.queryByRole('status')).not.toBeInTheDocument()
-        expect(screen.getByRole('navigation')).toHaveTextContent(
-            'Profile sections'
-        )
+        expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
     })
 
     it('ignores a stale request from a cleaned-up effect in Strict Mode', async () => {
@@ -93,9 +83,7 @@ describe('profile loading', () => {
 
         await act(async () => currentRequest.resolve(profile))
         expect(
-            await screen.findByRole('heading', {
-                name: profile.overview.summary,
-            })
+            await screen.findByText(profile.overview.summary)
         ).toBeInTheDocument()
 
         await act(async () =>
@@ -104,9 +92,7 @@ describe('profile loading', () => {
                 overview: { ...profile.overview, summary: 'Stale content' },
             })
         )
-        expect(screen.getByRole('heading')).toHaveTextContent(
-            profile.overview.summary
-        )
+        expect(screen.getByText(profile.overview.summary)).toBeInTheDocument()
         expect(screen.queryByText('Stale content')).not.toBeInTheDocument()
     })
 })

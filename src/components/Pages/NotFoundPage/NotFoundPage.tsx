@@ -1,28 +1,32 @@
 import styles from './NotFoundPage.module.css'
 
-import { House } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import React from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import Button from '../../Atoms/Button/Button'
 import Header from '../../Molecules/Header/Header'
 
 const NotFound = () => {
+    const { t } = useTranslation()
     return (
-        <div className={styles.pageContainer}>
+        <>
             <Header />
-            <h1>404</h1>
-            <p className={styles.message}>
-                Oops! The page you are looking for doesn't exist or has been
-                moved.
-            </p>
-            <Link to="/" className={styles.link}>
-                <Button
-                    variant="brand"
-                    label="Go to Homepage"
-                    endIcon={<House />}
-                />
-            </Link>
-        </div>
+            <main
+                className={styles.pageContainer}
+                id="portfolio-content"
+                tabIndex={-1}
+            >
+                <p className={styles.code}>404</p>
+                <h1>{t('portfolio.notFoundTitle')}</h1>
+                <p className={styles.message}>
+                    {t('portfolio.notFoundDescription')}
+                </p>
+                <Link to="/" className={styles.link}>
+                    {t('portfolio.backWork')}
+                    <ArrowUpRight size={20} aria-hidden="true" />
+                </Link>
+            </main>
+        </>
     )
 }
 

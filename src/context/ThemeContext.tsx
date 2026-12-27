@@ -40,6 +40,14 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
     useEffect(() => {
         document.body.classList.toggle('dark', !!darkMode)
         document.body.classList.toggle('light', !darkMode)
+        document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute(
+                'content',
+                getComputedStyle(document.body)
+                    .getPropertyValue('--gallery-background')
+                    .trim()
+            )
     }, [darkMode])
 
     useEffect(() => {

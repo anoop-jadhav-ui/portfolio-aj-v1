@@ -1,7 +1,7 @@
 import './translations/i18next-config' // This import should be always at the top of the file
 
 import Clarity from '@microsoft/clarity'
-import React, { type ComponentType, lazy, Suspense, useRef } from 'react'
+import React, { lazy, Suspense, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import PageScrollProgressBar from 'react-page-scroll-progress-bar'
 import { Route, Routes } from 'react-router'
@@ -9,14 +9,6 @@ import ErrorBoundary from './components/Molecules/ErrorBoundary/ErrorBoundary'
 import LandingPage from './components/Pages/LandingPage/LandingPage'
 import AlertBannerProvider from './context/AlertBannerContext'
 import { ROUTES } from './utils/routes'
-
-// The decorative WebGL backdrop loads after the content so it never blocks it,
-// and a failed chunk load must not replace the page with the error screen.
-const Stars = lazy<ComponentType>(() =>
-    import('./components/Molecules/Stars/Stars').catch(() => ({
-        default: () => null,
-    }))
-)
 
 const PageNotFoundRedirect = lazy(
     () =>
@@ -41,24 +33,26 @@ export const App = () => {
                 <PageScrollProgressBar
                     container={AppRef.current}
                     bgColor="transparent"
-                    color="var(--primary-color)"
+                    color="var(--gallery-accent)"
                 />
-                <Suspense fallback={null}>
-                    <Stars />
-                </Suspense>
                 <div className="app-container" ref={AppRef}>
-                    <Routes>
-                        <Route index element={<LandingPage />} />
-                        <Route
-                            path={ROUTES.DOWNLOAD_CV}
-                            element={<DownloadCVPage />}
-                        />
-                        <Route
-                            path={ROUTES.NOT_FOUND}
-                            element={<NotFoundPage />}
-                        />
-                        <Route path="*" element={<PageNotFoundRedirect />} />
-                    </Routes>
+                    <Suspense fallback={<p role="status">{t('loading')}</p>}>
+                        <Routes>
+                            <Route index element={<LandingPage />} />
+                            <Route
+                                path={ROUTES.DOWNLOAD_CV}
+                                element={<DownloadCVPage />}
+                            />
+                            <Route
+                                path={ROUTES.NOT_FOUND}
+                                element={<NotFoundPage />}
+                            />
+                            <Route
+                                path="*"
+                                element={<PageNotFoundRedirect />}
+                            />
+                        </Routes>
+                    </Suspense>
                 </div>
             </AlertBannerProvider>
         </ErrorBoundary>
