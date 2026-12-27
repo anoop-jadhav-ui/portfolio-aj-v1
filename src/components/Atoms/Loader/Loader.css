@@ -21,10 +21,18 @@
 }
 
 .loader-portrait {
-    border-radius: 50% 50% 0 0;
+    border-radius: 50%;
 }
 
 .loader-profile {
+    .summary-section .mainlogo-wrapper {
+        border-bottom-color: transparent;
+
+        &::before {
+            content: none;
+        }
+    }
+
     .loader-line {
         display: grid;
         align-items: center;
