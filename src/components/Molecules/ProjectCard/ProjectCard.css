@@ -57,9 +57,6 @@
 
     .description {
         padding-top: 1rem;
-        max-height: 13rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
     }
 
     .footer {

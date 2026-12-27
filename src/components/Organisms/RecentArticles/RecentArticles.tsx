@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next'
 import { useRecentArticleContext } from '../../../context/RecentArticleContext'
 import { hashnodeBlogUrl } from '../../../helpers/hashnodeApi'
 import Button from '../../Atoms/Button/Button'
+import Loader from '../../Atoms/Loader/Loader'
+import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import ArticleCard from '../../Molecules/ArticleCard/ArticleCard'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
-import SectionTitle from '../../Atoms/SectionTitle/SectionTitle'
 import SectionWrapper from '../../Molecules/SectionWrapper/SectionWrapper'
-import RecentArticlesSkeleton from './RecentArticlesSkeleton'
 
 const visibleArticleCount = 3
 
@@ -24,20 +24,20 @@ function RecentArticles() {
         <>
             <SectionTitle section={sectionDetails.recentArticles} />
             <div className="subsection" aria-busy={isLoadingArticles}>
-                <div className="recent-articles-grid">
-                    {isLoadingArticles ? (
-                        <RecentArticlesSkeleton count={visibleArticleCount} />
-                    ) : (
-                        recentArticles
+                {isLoadingArticles ? (
+                    <Loader variant="panel" message={t('loading')} />
+                ) : (
+                    <div className="recent-articles-grid">
+                        {recentArticles
                             .slice(0, visibleArticleCount)
                             .map((article) => (
                                 <ArticleCard
                                     key={article.url}
                                     articleDetails={article}
                                 />
-                            ))
-                    )}
-                </div>
+                            ))}
+                    </div>
+                )}
             </div>
             <div className="view-all-button text-center">
                 <a

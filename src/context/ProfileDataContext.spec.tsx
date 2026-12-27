@@ -64,10 +64,14 @@ describe('profile loading', () => {
         vi.mocked(fetchProfileData).mockReturnValueOnce(request.promise)
         render(<Page />)
 
-        expect(screen.getByText('Portfolio header')).toBeInTheDocument()
+        expect(screen.queryByText('Portfolio header')).not.toBeInTheDocument()
         expect(screen.getByRole('status')).toHaveTextContent(
             'Loading profile...'
         )
+        expect(screen.getByRole('status')).toHaveClass('loader-profile')
+        expect(
+            screen.getByRole('status').querySelector('.red-dot')
+        ).toBeInTheDocument()
         expect(screen.queryByRole('heading')).not.toBeInTheDocument()
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 
@@ -79,14 +83,15 @@ describe('profile loading', () => {
             })
         ).toBeInTheDocument()
         expect(screen.queryByRole('status')).not.toBeInTheDocument()
+        expect(screen.getByText('Portfolio header')).toBeInTheDocument()
         expect(screen.getByRole('navigation')).toBeInTheDocument()
     })
 
-    it('preserves the same skeleton while an enabled section chunk is pending', async () => {
+    it('preserves the same loader while an enabled section chunk is pending', async () => {
         const request = Promise.withResolvers<ProfileData>()
         vi.mocked(fetchProfileData).mockReturnValueOnce(request.promise)
         render(<Page />)
-        const skeleton = screen.getByRole('status')
+        const loader = screen.getByRole('status')
 
         await act(async () =>
             request.resolve({
@@ -98,7 +103,7 @@ describe('profile loading', () => {
             })
         )
 
-        expect(screen.getByRole('status')).toBe(skeleton)
+        expect(screen.getByRole('status')).toBe(loader)
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 
         await act(async () => projectsChunk.resolve())

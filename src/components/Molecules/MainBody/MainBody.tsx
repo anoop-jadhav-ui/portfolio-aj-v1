@@ -35,7 +35,7 @@ const MainBody = () => {
         isLoadingProfile,
     } = useProfileDataContext()
     const { t } = useTranslation()
-    // Keep the mounted skeleton while the first render of the lazy sections suspends.
+    // Keep the loader mounted while the first render of lazy sections suspends.
     const showLoadingProfile = useDeferredValue(isLoadingProfile)
 
     const {
@@ -52,12 +52,12 @@ const MainBody = () => {
 
     return (
         <div className="main-body">
-            <Header />
             <Suspense fallback={<Loader message={t('loadingProfile')} />}>
                 {showLoadingProfile ? (
                     <Loader message={t('loadingProfile')} />
                 ) : (
                     <>
+                        <Header />
                         {leftPaneData.length > 0 && <LeftPane />}
                         <Summary />
                         {recentArticles && <RecentArticles />}
