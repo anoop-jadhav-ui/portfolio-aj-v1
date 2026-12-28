@@ -1,6 +1,5 @@
 import React, { useId } from 'react'
-import characterBase from '/images/caricature-base.webp'
-import faceAtlas from '/images/caricature-faces.webp'
+import { characterBase, faceAtlas } from './caricatureAssets'
 
 const expressions = ['neutral', 'happy', 'wink'] as const
 

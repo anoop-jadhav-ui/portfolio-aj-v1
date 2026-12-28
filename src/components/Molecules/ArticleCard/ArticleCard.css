@@ -25,8 +25,11 @@
 
     &:hover,
     &:focus-visible {
-        color: var(--grey1) !important;
-        background-color: var(--grey8);
+        background-color: var(--link-hover-background);
+
+        .title {
+            color: var(--primary-color);
+        }
 
         .image-container img {
             transform: scale(1.04);
@@ -34,6 +37,7 @@
     }
 
     .article-content {
+        color: var(--grey1);
         box-sizing: content-box !important;
         padding: 1rem;
 
@@ -57,6 +61,7 @@
         }
 
         .explore-button {
+            color: var(--primary-color);
             padding-top: 1rem;
             display: flex;
             align-items: center;

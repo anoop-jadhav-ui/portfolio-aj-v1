@@ -23,6 +23,22 @@ Welcome to my portfolio web app, showcasing my projects, skills, and experiences
 - **Skills and Expertise**
 - **Contact Section**
 
+## Link interactions
+
+Text links inherit their surrounding color and use the theme's `--primary-color`
+on hover or keyboard focus, without underlines. Text-link labels and decorative
+indicators should inherit the link color. Contact icons keep their original
+primary/darker-hover palette. For linked cards, only the title and link actions
+use the accent; descriptions and metadata retain their normal colors.
+Button-styled navigation retains its button treatment.
+Cards use `--link-hover-background` to keep accent-colored text readable on hover
+and focus.
+
+Use `reveal-link-icon` for decorative external-link indicators that appear on
+hover or keyboard focus. They are hidden only for fine, hover-capable pointers;
+touchscreens keep the indicators visible. Opacity preserves the icon's layout
+space, so revealing it does not shift the text.
+
 ## Interactive caricature
 
 The summary character uses a transparent WebP base (`caricature-base.webp`) and
@@ -91,8 +107,14 @@ patched dependency.
 ## Profile data
 
 Production waits for the Firebase profile before rendering profile content.
-The landing page keeps its hero placeholder in place until the profile and
-enabled section components are ready. The section navigation then becomes
+The landing page keeps its loading screen in place until the profile, enabled
+section components, enabled article data, and both summary artwork assets are
+ready. The portrait and face atlas are downloaded and decoded before the page
+is revealed, so the hero background cannot appear without the character.
+Artwork load/decode failures reach the page error boundary instead of revealing
+a broken portrait; article failures retain their logged, empty-section fallback.
+Decorative 3D assets and below-the-fold images remain deferred.
+The section navigation then becomes
 available as a left sidebar on desktop and a compact drawer on mobile.
 If the request fails or the snapshot is empty, the app logs the failure and
 displays `src/data/testData.json` instead. Development uses this local snapshot

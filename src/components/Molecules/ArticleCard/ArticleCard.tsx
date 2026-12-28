@@ -32,7 +32,7 @@ const ArticleCard = ({ articleDetails }: ArticleCardProps) => {
                     <h3 className="bold title">{articleDetails.title}</h3>
                     <div className="brief">{articleDetails.brief}</div>
                 </div>
-                <div className="primary-color explore-button">
+                <div className="explore-button">
                     Explore <ArrowRight size="0.8125rem" aria-hidden="true" />
                 </div>
             </div>

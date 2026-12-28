@@ -3,12 +3,20 @@ import './MainBody.css'
 import React, { lazy, Suspense, useDeferredValue } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
+import { useRecentArticleContext } from '../../../context/RecentArticleContext'
 import Loader from '../../Atoms/Loader/Loader'
 import Header from '../Header/Header'
+import { preloadCaricatureArtwork } from '../InteractiveCaricature/caricatureAssets'
 import LeftPane from '../LeftPane/LeftPane'
 
 const Skills = lazy(() => import('../../Organisms/Skills/Skills'))
-const Summary = lazy(() => import('../../Organisms/Summary/Summary'))
+const Summary = lazy(async () => {
+    const [summary] = await Promise.all([
+        import('../../Organisms/Summary/Summary'),
+        preloadCaricatureArtwork(),
+    ])
+    return summary
+})
 const Education = lazy(() => import('../../Organisms/Education/Education'))
 const WorkExperience = lazy(
     () => import('../../Organisms/WorkExperience/WorkExperience')
@@ -34,9 +42,8 @@ const MainBody = () => {
         leftPaneData,
         isLoadingProfile,
     } = useProfileDataContext()
+    const { isLoadingArticles } = useRecentArticleContext()
     const { t } = useTranslation()
-    // Keep the loader mounted while the first render of lazy sections suspends.
-    const showLoadingProfile = useDeferredValue(isLoadingProfile)
 
     const {
         projects,
@@ -50,10 +57,15 @@ const MainBody = () => {
         skills,
     } = appFeatureAvailability
 
+    // Keep the loader mounted while section code and hero artwork suspend.
+    const showLoadingContent = useDeferredValue(
+        isLoadingProfile || (recentArticles && isLoadingArticles)
+    )
+
     return (
         <div className="main-body">
             <Suspense fallback={<Loader message={t('loadingProfile')} />}>
-                {showLoadingProfile ? (
+                {showLoadingContent ? (
                     <Loader message={t('loadingProfile')} />
                 ) : (
                     <>

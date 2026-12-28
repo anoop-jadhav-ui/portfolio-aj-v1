@@ -8,8 +8,8 @@
     justify-content: space-between;
     background-color: var(--grey9);
 
-    &:hover {
-        background-color: var(--grey8);
+    &:is(:hover, :focus-within) {
+        background-color: var(--link-hover-background);
     }
 
     &:has(.project-link) {
@@ -82,10 +82,6 @@
 
             .contactimg {
                 width: 1.2rem;
-                stroke: var(--primary-color);
-                &:hover {
-                    stroke: var(--primary-color-dark);
-                }
             }
         }
     }

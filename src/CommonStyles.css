@@ -56,6 +56,11 @@ body {
 
     /* Primary & Accent color variations */
     --primary-color: #ff565a;
+    --link-hover-background: color-mix(
+        in srgb,
+        var(--grey9) 40%,
+        var(--grey10)
+    );
 
     --border-radius: 0.5rem;
     --border-width: 1px;
@@ -169,7 +174,8 @@ body {
         text-decoration: none !important;
     }
 
-    a {
+    a[href] {
+        color: inherit;
         text-decoration: none;
     }
 
@@ -180,14 +186,13 @@ body {
         }
     }
 
-    a:hover,
-    ul > li a:hover {
-        color: var(--primary-color-dark) !important;
+    a[href]:is(:hover, :focus-visible) {
+        color: var(--primary-color) !important;
         text-decoration: none;
     }
 
-    ul > li a:hover {
-        color: var(--grey2) !important;
+    a[href]:focus-visible {
+        outline-color: var(--primary-color);
     }
 
     /*Colors*/
@@ -321,6 +326,16 @@ body {
 
     .subsection-title {
         margin-bottom: 1rem;
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a[href] .reveal-link-icon {
+        opacity: 0;
+    }
+
+    a[href]:is(:hover, :focus-visible) .reveal-link-icon {
+        opacity: 1;
     }
 }
 

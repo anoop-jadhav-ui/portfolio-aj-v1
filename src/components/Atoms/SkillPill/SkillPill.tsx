@@ -28,7 +28,8 @@ const SkillPill = ({ skill }: { skill: SkillOption }) => {
             <div className="name">{skill.name}</div>
             <ExternalLink
                 size="1rem"
-                className="open-link-icon primary-color"
+                className="open-link-icon reveal-link-icon"
+                aria-hidden="true"
             />
         </a>
     )

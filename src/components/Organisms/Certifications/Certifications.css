@@ -1,48 +1,47 @@
-.certifications-content {
+.subsection.certifications-content {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 3rem;
 
-    .subsection-data {
-        &:nth-child(2) {
-            margin-top: 0;
+    .certificate-item {
+        min-width: 0;
+    }
+
+    .certificate-link {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max(1.2rem, 18px);
+        align-items: start;
+        gap: 1rem;
+        height: 100%;
+        min-height: var(--touch-target);
+
+        svg {
+            width: max(1.2rem, 18px);
+            height: max(1.2rem, 18px);
+            margin-top: 0.5rem;
+            color: var(--primary-color);
         }
+    }
 
-        .certificate-link {
-            display: inline-flex;
-            gap: 0.5rem;
-            align-items: center;
-            min-height: var(--touch-target);
-            color: inherit;
+    .certificate-details {
+        min-width: 0;
+    }
 
-            svg {
-                flex: none;
-                width: 1.75rem;
-                height: 1.75rem;
-                padding: 0.375rem;
-                border-radius: var(--border-radius);
-                background-color: var(--grey9);
-                color: var(--primary-color);
-            }
+    .certificate-title {
+        overflow-wrap: anywhere;
+    }
 
-            &:is(:hover, :focus-visible) svg {
-                background-color: var(--grey8);
-            }
-        }
-
-        .certificate-issuer {
-            color: var(--grey5);
-        }
+    .certificate-issuer {
+        margin-top: 0.35rem;
+        color: var(--grey5);
+        font-size: var(--font-small);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
     }
 }
 
-/* Tablet */
 @media (max-width: 768px) {
-    .certifications-content {
-        grid-template-columns: 1fr;
-        row-gap: 1.25rem;
-
-        .subsection-data + .subsection-data {
-            margin-top: 0;
-        }
+    .subsection.certifications-content {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

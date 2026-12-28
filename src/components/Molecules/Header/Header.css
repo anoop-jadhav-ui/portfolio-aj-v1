@@ -54,10 +54,6 @@
                     font-size: max(1rem, 14px);
                     line-height: 1.5rem;
                     color: var(--grey1);
-
-                    &:hover {
-                        color: var(--primary-color);
-                    }
                 }
 
                 &.selected {

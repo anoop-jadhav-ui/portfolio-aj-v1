@@ -4,18 +4,31 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import LandingPage from '../components/Pages/LandingPage/LandingPage'
 import { initialProfileData } from '../helpers/defaultValues'
 import fetchProfileData from '../helpers/fetchProfileData'
+import { getRecentArticles } from '../helpers/hashnodeApi'
 import TranslationSeed from '../testUtils/TranslationSeed'
 import { ProfileData } from '../types/profileDataTypes'
 import {
     ProfileDataContextProvider,
     useProfileDataContext,
 } from './ProfileDataContext'
+import { RecentArticleContextProvider } from './RecentArticleContext'
 
 vi.mock('../helpers/fetchProfileData')
+vi.mock('../helpers/hashnodeApi')
 vi.mock('../components/Molecules/Header/Header', () => ({
     default: () => <header>Portfolio header</header>,
 }))
+vi.mock('../components/Molecules/SectionWrapper/SectionWrapper', () => ({
+    default: (Component: React.ComponentType) => Component,
+}))
 const projectsChunk = vi.hoisted(() => Promise.withResolvers<void>())
+const artwork = vi.hoisted(() => Promise.withResolvers<void>())
+vi.mock(
+    '../components/Molecules/InteractiveCaricature/caricatureAssets',
+    () => ({
+        preloadCaricatureArtwork: () => artwork.promise,
+    })
+)
 vi.mock('../components/Organisms/Projects/Projects', async () => {
     await projectsChunk.promise
     return { default: () => <h2>Projects ready</h2> }
@@ -59,7 +72,7 @@ afterEach(() => {
 })
 
 describe('profile loading', () => {
-    it('keeps stale profile content and navigation hidden until the request settles', async () => {
+    it('keeps content and navigation hidden until profile data and artwork are ready', async () => {
         const request = Promise.withResolvers<ProfileData>()
         vi.mocked(fetchProfileData).mockReturnValueOnce(request.promise)
         render(<Page />)
@@ -76,6 +89,13 @@ describe('profile loading', () => {
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
 
         await act(async () => request.resolve(profile))
+
+        expect(screen.getByRole('status')).toHaveClass('loader-profile')
+        expect(screen.queryByText('Portfolio header')).not.toBeInTheDocument()
+        expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+        expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+
+        await act(async () => artwork.resolve())
 
         expect(
             await screen.findByRole('heading', {
@@ -109,6 +129,71 @@ describe('profile loading', () => {
         await act(async () => projectsChunk.resolve())
         expect(await screen.findByText('Projects ready')).toBeInTheDocument()
         expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    })
+
+    it('waits for article content when the section is enabled', async () => {
+        const articles = Promise.withResolvers<[]>()
+        vi.mocked(getRecentArticles).mockReturnValueOnce(articles.promise)
+        vi.mocked(fetchProfileData).mockResolvedValueOnce({
+            ...profile,
+            appFeatureAvailability: {
+                ...profile.appFeatureAvailability,
+                recentArticles: true,
+            },
+        })
+        render(
+            <RecentArticleContextProvider>
+                <Page />
+            </RecentArticleContextProvider>
+        )
+        const loader = screen.getByRole('status')
+        await act(async () => {})
+
+        expect(screen.getByRole('status')).toBe(loader)
+        expect(screen.queryByText('Portfolio header')).not.toBeInTheDocument()
+        expect(screen.queryByRole('heading')).not.toBeInTheDocument()
+
+        await act(async () => articles.resolve([]))
+        expect(
+            await screen.findByRole('heading', {
+                name: profile.overview.summary,
+            })
+        ).toBeInTheDocument()
+        expect(screen.queryByRole('status')).not.toBeInTheDocument()
+    })
+
+    it('does not leave the page loading after an article request fails', async () => {
+        const error = new Error('Article request failed')
+        const consoleError = vi
+            .spyOn(console, 'error')
+            .mockImplementation(() => {})
+        vi.mocked(getRecentArticles).mockRejectedValueOnce(error)
+        vi.mocked(fetchProfileData).mockResolvedValueOnce({
+            ...profile,
+            appFeatureAvailability: {
+                ...profile.appFeatureAvailability,
+                recentArticles: true,
+            },
+        })
+        try {
+            render(
+                <RecentArticleContextProvider>
+                    <Page />
+                </RecentArticleContextProvider>
+            )
+            expect(
+                await screen.findByRole('heading', {
+                    name: profile.overview.summary,
+                })
+            ).toBeInTheDocument()
+            expect(screen.queryByRole('status')).not.toBeInTheDocument()
+            expect(consoleError).toHaveBeenCalledWith(
+                'Failed to load recent articles:',
+                error
+            )
+        } finally {
+            consoleError.mockRestore()
+        }
     })
 
     it('closes mobile navigation after section selection or Escape', async () => {
