@@ -59,6 +59,7 @@
 
         .ring {
             position: absolute;
+            bottom: calc((var(--image-width) + 2rem) / -2);
             z-index: -1;
 
             animation: rotate-clockwise 80s linear 0s infinite normal;
@@ -66,7 +67,6 @@
             &.ring-1 {
                 width: calc(var(--image-width) + 2rem);
                 height: calc(var(--image-width) + 2rem);
-                top: calc(var(--image-width) / 2 - 1rem);
 
                 animation-name: rotate-clockwise;
             }
@@ -74,7 +74,6 @@
             &.ring-2 {
                 width: calc(var(--image-width) + 3rem);
                 height: calc(var(--image-width) + 3rem);
-                top: calc(var(--image-width) / 2 - 2rem);
 
                 animation-name: rotate-anti-clockwise;
 
@@ -85,24 +84,18 @@
         &:before {
             content: '';
             position: absolute;
-            top: var(--image-width);
+            bottom: 0;
             left: 50%;
 
             width: var(--image-width);
             height: var(--image-width);
 
-            transform: translateX(-50%) translateY(-50%);
+            transform: translateX(-50%) translateY(50%);
 
             border-radius: 50%;
             background: var(--primary-color);
 
             z-index: -1;
-        }
-
-        .mainlogo {
-            width: var(--image-width);
-            height: var(--image-width);
-            object-fit: cover;
         }
     }
 

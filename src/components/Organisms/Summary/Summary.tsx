@@ -3,21 +3,28 @@ import './Summary.css'
 import DOMPurify from 'dompurify'
 import parse from 'html-react-parser'
 import moment from 'moment/moment'
-import React, { useMemo } from 'react'
+import React, { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { useTheme } from '../../../context/ThemeContext'
 import ContactMeButton from '../../Molecules/ContactMeButton/ContactMeButton'
 import DownloadCVButton from '../../Molecules/DownloadCVButton/DownloadCVButton'
+import InteractiveCaricature from '../../Molecules/InteractiveCaricature/InteractiveCaricature'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
-import portfolioImage from '/images/portfolio-caricature.webp'
+
+const getActionTarget = (target: EventTarget | null) =>
+    target instanceof Element
+        ? target.closest<HTMLButtonElement>('.summary-buttons > div > button')
+        : null
 
 const Summary = () => {
     const { profileData } = useProfileDataContext()
     const { darkMode } = useTheme()
     const { overview, experience } = profileData
     const { t } = useTranslation()
+    const [hoveredAction, setHoveredAction] = useState<HTMLElement | null>(null)
+    const [focusedAction, setFocusedAction] = useState<HTMLElement | null>(null)
 
     const totalExperience = useMemo((): string => {
         try {
@@ -54,11 +61,9 @@ const Summary = () => {
     return (
         <div className="summary-mobile summary-section">
             <div className="mainlogo-wrapper">
-                <img
-                    src={portfolioImage}
-                    className="mainlogo"
-                    alt={overview.name}
-                    loading="eager"
+                <InteractiveCaricature
+                    name={overview.name}
+                    attentionTarget={hoveredAction ?? focusedAction}
                 />
                 <svg
                     role="img"
@@ -101,7 +106,21 @@ const Summary = () => {
                 {overview.name}
             </h1>
             <div className="body-text summary-text">{parse(purifiedHTML)}</div>
-            <div className="summary-buttons">
+            <div
+                className="summary-buttons"
+                onPointerOver={(event) => {
+                    if (event.pointerType !== 'touch') {
+                        setHoveredAction(getActionTarget(event.target))
+                    }
+                }}
+                onPointerLeave={() => setHoveredAction(null)}
+                onFocusCapture={(event) =>
+                    setFocusedAction(getActionTarget(event.target))
+                }
+                onBlurCapture={(event) =>
+                    setFocusedAction(getActionTarget(event.relatedTarget))
+                }
+            >
                 <DownloadCVButton />
                 <ContactMeButton />
             </div>

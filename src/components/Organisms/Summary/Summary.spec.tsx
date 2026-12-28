@@ -1,12 +1,15 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import React from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import profile from '../../../data/testData.json'
 import TranslationSeed from '../../../testUtils/TranslationSeed'
 import Summary from './Summary'
 
 vi.mock('../../../context/ProfileDataContext')
+vi.mock('../../../hooks/usePrefersReducedMotion', () => ({
+    default: () => false,
+}))
 vi.mock('../../../context/ThemeContext', () => ({
     useTheme: () => ({ darkMode: true }),
 }))
@@ -14,10 +17,18 @@ vi.mock('../../Molecules/SectionWrapper/SectionWrapper', () => ({
     default: (Component: React.ComponentType) => Component,
 }))
 vi.mock('../../Molecules/DownloadCVButton/DownloadCVButton', () => ({
-    default: () => null,
+    default: () => (
+        <div>
+            <button>Download CV</button>
+        </div>
+    ),
 }))
 vi.mock('../../Molecules/ContactMeButton/ContactMeButton', () => ({
-    default: () => null,
+    default: () => (
+        <div>
+            <button>Contact Me</button>
+        </div>
+    ),
 }))
 
 const expertise =
@@ -39,8 +50,28 @@ const renderSummary = (summary = profile.overview.summary) => {
     )
 }
 
+beforeEach(() => {
+    vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+})
+
 afterEach(() => {
+    vi.restoreAllMocks()
     vi.clearAllMocks()
+})
+
+it('connects CTA focus and hover to the character without losing keyboard attention', () => {
+    const { container } = renderSummary()
+    const character = screen.getByRole('button', { name: /say hello to/i })
+    const contact = screen.getByRole('button', { name: 'Contact Me' })
+    const download = screen.getByRole('button', { name: 'Download CV' })
+
+    fireEvent.focus(contact)
+    expect(character).toHaveAttribute('data-expression', 'happy')
+    fireEvent.pointerOver(download)
+    fireEvent.pointerLeave(container.querySelector('.summary-buttons')!)
+    expect(character).toHaveAttribute('data-expression', 'happy')
+    fireEvent.blur(contact, { relatedTarget: null })
+    expect(character).toHaveAttribute('data-expression', 'neutral')
 })
 
 describe('profile summary emphasis', () => {

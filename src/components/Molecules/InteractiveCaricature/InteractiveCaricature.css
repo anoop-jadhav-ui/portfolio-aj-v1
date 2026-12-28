@@ -1,0 +1,138 @@
+@keyframes caricature-blink {
+    0%,
+    93%,
+    95.5%,
+    100% {
+        transform: translate(var(--pose-offset), 0);
+    }
+
+    93.5%,
+    95% {
+        transform: translate(var(--pose-offset), -200px);
+    }
+
+    94%,
+    94.5% {
+        transform: translate(var(--pose-offset), -400px);
+    }
+}
+
+.interactive-caricature {
+    --caricature-x: 0;
+    --caricature-y: 0;
+
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: var(--image-width, 18rem);
+    aspect-ratio: 524 / 521;
+    padding: 0;
+    border: 0;
+    border-radius: 0.75rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: -3px;
+    }
+
+    .caricature-artwork,
+    .caricature-base {
+        display: block;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .caricature-features {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .caricature-pupil {
+        transform: translate(
+            calc(var(--caricature-x) * 7px),
+            calc(var(--caricature-y) * 4px)
+        );
+        transition: transform 100ms ease-out;
+    }
+
+    .caricature-face-pose {
+        opacity: 0;
+        transition: opacity 160ms ease-out;
+    }
+
+    .caricature-face-neutral {
+        --pose-offset: 0px;
+        opacity: 1;
+    }
+
+    .caricature-face-happy {
+        --pose-offset: -400px;
+    }
+
+    .caricature-face-wink {
+        --pose-offset: -600px;
+    }
+
+    .caricature-face-frame {
+        transform: translate(var(--pose-offset), 0);
+    }
+
+    &[data-awake='true'] .caricature-face-frame {
+        animation: caricature-blink 6.4s steps(1, end) infinite;
+    }
+
+    .caricature-eye {
+        transition: opacity 120ms ease-out;
+    }
+
+    &:is([data-expression='happy'], [data-expression='wink']) {
+        .caricature-face-neutral {
+            opacity: 0;
+        }
+    }
+
+    &[data-expression='happy'] {
+        .caricature-face-happy {
+            opacity: 1;
+        }
+    }
+
+    &[data-expression='wink'] {
+        .caricature-face-wink {
+            opacity: 1;
+        }
+
+        .caricature-face-frame {
+            animation: none;
+        }
+
+        .caricature-eye-right {
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .interactive-caricature {
+        .caricature-pupil {
+            transform: none;
+        }
+
+        .caricature-pupil,
+        .caricature-eye,
+        .caricature-face-frame,
+        .caricature-face-pose {
+            animation: none;
+            transition: none;
+        }
+    }
+}

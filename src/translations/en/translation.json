@@ -53,6 +53,9 @@
     "sorryCouldntSendMsg": "Sorry, we couldn't send your message. Please try again later.",
     "sendingMessage": "Sending your message...",
     "hello": "Hello, I'm",
+    "caricature": {
+        "sayHelloTo": "Say hello to {{name}}"
+    },
     "blogs": "Blogs",
     "home": "Home",
     "loadingSkillsModel": "Loading 3D Models",
