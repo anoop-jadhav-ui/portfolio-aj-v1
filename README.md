@@ -67,8 +67,9 @@ enabled section components are ready. The section navigation then becomes
 available as a left sidebar on desktop and a compact drawer on mobile.
 If the request fails or the snapshot is empty, the app logs the failure and
 displays `src/data/testData.json` instead. Development uses this local snapshot
-without calling Firebase. The snapshot was refreshed from Firebase on
-2026-12-24; update it alongside future profile edits to keep offline content current.
+without calling Firebase. The overview summary was updated on 2026-12-28; the
+remaining snapshot fields were last refreshed from Firebase on 2026-12-24.
+Update it alongside future profile edits to keep offline content current.
 
 ## Résumé
 
