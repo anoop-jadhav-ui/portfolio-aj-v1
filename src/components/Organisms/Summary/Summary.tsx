@@ -11,7 +11,7 @@ import ContactMeButton from '../../Molecules/ContactMeButton/ContactMeButton'
 import DownloadCVButton from '../../Molecules/DownloadCVButton/DownloadCVButton'
 import { sectionDetails } from '../../Molecules/LeftPane/leftPaneData'
 import SectionVisibilityHOC from '../../Molecules/SectionWrapper/SectionWrapper'
-import portfolioImage from '/images/portfolio-app-img.webp'
+import portfolioImage from '/images/portfolio-caricature.webp'
 
 const Summary = () => {
     const { profileData } = useProfileDataContext()
@@ -57,7 +57,7 @@ const Summary = () => {
                 <img
                     src={portfolioImage}
                     className="mainlogo"
-                    alt="mi Baburao"
+                    alt={overview.name}
                     loading="eager"
                 />
                 <svg
@@ -100,9 +100,7 @@ const Summary = () => {
             <h1 className="h1 bold main-title grey-1 text-cursor">
                 {overview.name}
             </h1>
-            <div className="body-text summary-text">
-                {parse(purifiedHTML)}
-            </div>
+            <div className="body-text summary-text">{parse(purifiedHTML)}</div>
             <div className="summary-buttons">
                 <DownloadCVButton />
                 <ContactMeButton />
