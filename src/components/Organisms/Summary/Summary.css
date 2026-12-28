@@ -100,10 +100,9 @@
         }
 
         .mainlogo {
-            width: 100%;
-
             width: var(--image-width);
             height: var(--image-width);
+            object-fit: cover;
         }
     }
 
