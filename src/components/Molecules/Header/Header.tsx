@@ -1,20 +1,18 @@
 import './Header.css'
 
+import { MoonStarsIcon, SunIcon } from '@phosphor-icons/react'
 import React, { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
-import { DarkModeSwitch } from 'react-toggle-dark-mode'
 import { useTheme } from '../../../context/ThemeContext'
 import { hashnodeBlogUrl } from '../../../helpers/hashnodeApi'
 import useScrollPosition from '../../../hooks/useScrollPosition'
 // import { ColorPickerSimple } from '../../Atoms/ColorPickerSelector/ColorPickerSelector'
 import { Logo } from '../../Atoms/Logo/Logo'
 
-const noop = () => undefined
-
 export default function Header() {
     const headerRef = useRef<HTMLDivElement>(null)
-    const { darkMode, setDarkMode, isMobile } = useTheme()
+    const { darkMode, setDarkMode } = useTheme()
     const { scrollPosition } = useScrollPosition()
     const { t } = useTranslation()
 
@@ -28,6 +26,8 @@ export default function Header() {
             )
         }
     }, [scrollPosition])
+
+    const ThemeIcon = darkMode ? MoonStarsIcon : SunIcon
 
     const toDarkMode = () => {
         setDarkMode(!darkMode)
@@ -66,11 +66,9 @@ export default function Header() {
                             aria-pressed={darkMode}
                             onClick={toDarkMode}
                         >
-                            <DarkModeSwitch
-                                checked={darkMode}
-                                onChange={noop}
-                                size={isMobile ? 20 : 28}
-                                sunColor="var(--primary-color)"
+                            <ThemeIcon
+                                size={24}
+                                weight="fill"
                                 aria-hidden="true"
                             />
                         </button>

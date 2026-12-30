@@ -41,8 +41,12 @@
                     border: 0;
                     border-radius: var(--border-radius);
                     background: none;
-                    color: inherit;
+                    color: var(--primary-color);
                     cursor: pointer;
+
+                    &[aria-pressed='true'] {
+                        color: var(--grey1);
+                    }
                 }
 
                 a {
@@ -83,12 +87,6 @@
         background: rgba(255, 255, 255, 0.1);
 
         padding: 0 2rem;
-
-        .header-wrapper {
-            .darkModeSwitch svg {
-                transition: all 150ms ease-in;
-            }
-        }
     }
 }
 
@@ -110,11 +108,6 @@
 
             .menu {
                 gap: clamp(0.25rem, 2vw, 1rem);
-            }
-
-            .menu .menuItem .darkModeSwitch svg {
-                width: 20px;
-                height: 20px;
             }
         }
 

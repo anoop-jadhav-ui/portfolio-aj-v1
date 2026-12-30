@@ -8,6 +8,7 @@
         "@hookform/resolvers": "^5.9.2",
         "@lottiefiles/dotlottie-react": "^0.8.12",
         "@microsoft/clarity": "^1.0.0",
+        "@phosphor-icons/react": "^2.1.10",
         "@react-three/drei": "^9.79.3",
         "@react-three/fiber": "^8.13.5",
         "axios": "^1.23.0",
@@ -27,7 +28,6 @@
         "react-i18next": "^16.6.6",
         "react-page-scroll-progress-bar": "^3.0.5",
         "react-router": "^7.18.8",
-        "react-toggle-dark-mode": "^1.1.1",
         "three": "^0.159.0",
         "zod": "^4.6.7"
     },
