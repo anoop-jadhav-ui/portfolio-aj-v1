@@ -46,14 +46,14 @@ one raster atlas (`caricature-faces.webp`) containing registered facial
 expressions, blink frames, and the original pupils. SVG only positions and clips
 these images; the eyebrows, mouth, and eyelids are not redrawn as vector shapes.
 The artwork stays still: mouse and pen movement guide only the pupils.
-It stays neutral during pointer tracking, smiles on hover/focus, and winks on
-click, tap, or Enter/Space activation. Hovering or
+It stays neutral during pointer tracking, smiles on hover/focus, and blinks once
+on click, tap, or Enter/Space activation. Hovering or
 focusing Download CV or Contact Me also draws its gaze and triggers a smile.
 
 Natural blinking runs only while the character is visible and the tab is
 active. Leaving the viewport or hiding the tab resets the interaction.
-Reduced-motion mode disables gaze tracking, blinking, and transitions while
-keeping the expression changes and keyboard activation available. The character
+Reduced-motion mode disables gaze tracking, blinking (including on click), and
+transitions while keeping the hover/focus smile. The character
 has a screen-reader label but no visible text badge. No animation
 runtime is downloaded.
 
@@ -61,12 +61,19 @@ The base is a 524-by-521 crop of the approved neutral artwork with its pupils
 removed and its transparent bottom padding trimmed to sit flush on the baseline.
 The base and facial overlay share the same aspect ratio.
 The 800-by-800 atlas has four 200-by-200 columns (neutral, unused,
-happy, wink) and three eye-state rows (open, half-closed, closed).
+happy, empty) and three eye-state rows (open, half-closed, closed).
 The fourth row holds two 24-by-24 pupil cutouts at `(0, 600)` and `(32, 600)`.
 Facial frames overlay the master at `(224, 142)` using
 `viewBox="64 0 524 521"`. Transparent eye openings reveal the pupils underneath;
 closed lids cover them. Keep these coordinates when exporting replacement art
 so the glasses, nose, jaw, and body do not jump between expressions.
+Lash lines must be opaque in the atlas frames, not only in the base, so moving
+pupils pass under them.
+
+Derive expression edits from the base artwork and export the atlas losslessly
+to keep skin tones consistent. Neutral and smile share balanced brows;
+the smile uses closed lips and a small lower-lid lift instead of a separate
+toothy-mouth render.
 
 ## Setup and Commands
 

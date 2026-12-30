@@ -1,7 +1,7 @@
 import React, { useId } from 'react'
 import { characterBase, faceAtlas } from './caricatureAssets'
 
-const expressions = ['neutral', 'happy', 'wink'] as const
+const expressions = ['neutral', 'happy'] as const
 
 const CaricatureArtwork = () => {
     const id = useId()

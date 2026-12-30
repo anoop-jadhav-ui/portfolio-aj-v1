@@ -113,7 +113,7 @@ describe('interactive caricature', () => {
         expect(button).toHaveAttribute('data-expression', 'neutral')
     })
 
-    it('ignores touch movement but winks without a text badge or queued expressions', () => {
+    it('ignores touch movement but blinks once on tap without a text badge or queued blinks', () => {
         const { button } = renderCaricature()
         expect(button).toHaveTextContent(/^$/)
 
@@ -127,16 +127,19 @@ describe('interactive caricature', () => {
         )
 
         fireEvent.click(button)
-        expect(button).toHaveAttribute('data-expression', 'wink')
+        expect(button).toHaveAttribute('data-blinking', 'true')
+        expect(button).toHaveAttribute('data-expression', 'neutral')
         expect(button).toHaveTextContent(/^$/)
 
-        act(() => vi.advanceTimersByTime(600))
+        act(() => vi.advanceTimersByTime(150))
         fireEvent.click(button)
-        act(() => vi.advanceTimersByTime(600))
-        expect(button).toHaveAttribute('data-expression', 'neutral')
+        act(() => vi.advanceTimersByTime(149))
+        expect(button).toHaveAttribute('data-blinking', 'true')
+        act(() => vi.advanceTimersByTime(1))
+        expect(button).toHaveAttribute('data-blinking', 'false')
 
         fireEvent.click(button)
-        expect(button).toHaveAttribute('data-expression', 'wink')
+        expect(button).toHaveAttribute('data-blinking', 'true')
     })
 
     it('looks toward a focused action and returns to neutral after it leaves', () => {
@@ -171,7 +174,7 @@ describe('interactive caricature', () => {
         expect(button.style.getPropertyValue('--caricature-x')).toBe('0')
     })
 
-    it('keeps the wink available without pointer motion in reduced-motion mode', () => {
+    it('does not track the pointer or blink on click in reduced-motion mode', () => {
         media.matches = true
         const { button } = renderCaricature()
 
@@ -179,7 +182,7 @@ describe('interactive caricature', () => {
         expect(button.style.getPropertyValue('--caricature-x')).toBe('0')
         fireEvent.click(button)
         expect(button).toHaveAttribute('data-awake', 'false')
-        expect(button).toHaveAttribute('data-expression', 'wink')
+        expect(button).toHaveAttribute('data-blinking', 'false')
     })
 
     it('resets an active interaction when reduced motion is enabled', () => {

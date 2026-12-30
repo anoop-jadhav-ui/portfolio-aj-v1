@@ -17,6 +17,24 @@
     }
 }
 
+@keyframes caricature-click-blink {
+    0% {
+        transform: translate(var(--pose-offset), -200px);
+    }
+
+    25% {
+        transform: translate(var(--pose-offset), -400px);
+    }
+
+    75% {
+        transform: translate(var(--pose-offset), -200px);
+    }
+
+    100% {
+        transform: translate(var(--pose-offset), 0);
+    }
+}
+
 .interactive-caricature {
     --caricature-x: 0;
     --caricature-y: 0;
@@ -78,10 +96,6 @@
         --pose-offset: -400px;
     }
 
-    .caricature-face-wink {
-        --pose-offset: -600px;
-    }
-
     .caricature-face-frame {
         transform: translate(var(--pose-offset), 0);
     }
@@ -90,33 +104,13 @@
         animation: caricature-blink 6.4s steps(1, end) infinite;
     }
 
-    .caricature-eye {
-        transition: opacity 120ms ease-out;
-    }
-
-    &:is([data-expression='happy'], [data-expression='wink']) {
-        .caricature-face-neutral {
-            opacity: 0;
-        }
+    &[data-blinking='true'] .caricature-face-frame {
+        animation: caricature-click-blink 300ms steps(1, end);
     }
 
     &[data-expression='happy'] {
         .caricature-face-happy {
             opacity: 1;
-        }
-    }
-
-    &[data-expression='wink'] {
-        .caricature-face-wink {
-            opacity: 1;
-        }
-
-        .caricature-face-frame {
-            animation: none;
-        }
-
-        .caricature-eye-right {
-            opacity: 0;
         }
     }
 }
@@ -128,7 +122,6 @@
         }
 
         .caricature-pupil,
-        .caricature-eye,
         .caricature-face-frame,
         .caricature-face-pose {
             animation: none;

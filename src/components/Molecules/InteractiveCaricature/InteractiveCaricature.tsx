@@ -15,8 +15,8 @@ const InteractiveCaricature = ({
     const { t } = useTranslation()
     const prefersReducedMotion = usePrefersReducedMotion()
     const buttonRef = useRef<HTMLButtonElement>(null)
-    const greetingTimer = useRef<number | null>(null)
-    const [isGreeting, setIsGreeting] = useState(false)
+    const blinkTimer = useRef<number | null>(null)
+    const [isBlinking, setIsBlinking] = useState(false)
     const [isHovered, setIsHovered] = useState(false)
     const [isFocused, setIsFocused] = useState(false)
     const [isInView, setIsInView] = useState(true)
@@ -30,11 +30,11 @@ const InteractiveCaricature = ({
 
     const resetInteraction = useCallback(() => {
         resetLook()
-        if (greetingTimer.current !== null) {
-            window.clearTimeout(greetingTimer.current)
-            greetingTimer.current = null
+        if (blinkTimer.current !== null) {
+            window.clearTimeout(blinkTimer.current)
+            blinkTimer.current = null
         }
-        setIsGreeting(false)
+        setIsBlinking(false)
         setIsHovered(false)
     }, [resetLook])
 
@@ -63,8 +63,8 @@ const InteractiveCaricature = ({
             observer?.disconnect()
             document.removeEventListener('visibilitychange', handleVisibility)
             window.removeEventListener('blur', resetInteraction)
-            if (greetingTimer.current !== null) {
-                window.clearTimeout(greetingTimer.current)
+            if (blinkTimer.current !== null) {
+                window.clearTimeout(blinkTimer.current)
             }
         }
     }, [resetInteraction])
@@ -92,11 +92,7 @@ const InteractiveCaricature = ({
         if (!isAwake || prefersReducedMotion) return
 
         const followPointer = (event: PointerEvent) => {
-            if (
-                event.pointerType !== 'touch' &&
-                greetingTimer.current === null &&
-                !document.hidden
-            ) {
+            if (event.pointerType !== 'touch' && !document.hidden) {
                 lookAt(event.clientX, event.clientY)
             }
         }
@@ -115,7 +111,6 @@ const InteractiveCaricature = ({
     }, [isAwake, prefersReducedMotion, lookAt, resetLook])
 
     useEffect(() => {
-        if (isGreeting) return
         if (isAwake && attentionTarget && !prefersReducedMotion) {
             const target = attentionTarget.getBoundingClientRect()
             lookAt(
@@ -128,31 +123,33 @@ const InteractiveCaricature = ({
     }, [
         attentionTarget,
         isAwake,
-        isGreeting,
         prefersReducedMotion,
         lookAt,
         resetLook,
     ])
 
-    const sayHello = () => {
-        if (greetingTimer.current !== null || !isAwake || document.hidden)
+    const blink = () => {
+        if (
+            blinkTimer.current !== null ||
+            !isAwake ||
+            prefersReducedMotion ||
+            document.hidden
+        )
             return
 
-        resetLook()
-        setIsGreeting(true)
-        greetingTimer.current = window.setTimeout(() => {
-            setIsGreeting(false)
-            greetingTimer.current = null
-        }, 1200)
+        setIsBlinking(true)
+        // Matches the caricature-click-blink duration.
+        blinkTimer.current = window.setTimeout(() => {
+            setIsBlinking(false)
+            blinkTimer.current = null
+        }, 300)
     }
 
     const expression = !isAwake
         ? 'neutral'
-        : isGreeting
-          ? 'wink'
-          : attentionTarget || isHovered || isFocused
-            ? 'happy'
-            : 'neutral'
+        : attentionTarget || isHovered || isFocused
+          ? 'happy'
+          : 'neutral'
 
     return (
         <button
@@ -161,6 +158,7 @@ const InteractiveCaricature = ({
             className="interactive-caricature"
             data-expression={expression}
             data-awake={isAwake && !prefersReducedMotion}
+            data-blinking={isBlinking}
             aria-label={t('caricature.sayHelloTo', { name })}
             onPointerEnter={(event) => {
                 if (event.pointerType !== 'touch') setIsHovered(true)
@@ -168,7 +166,7 @@ const InteractiveCaricature = ({
             onPointerLeave={() => setIsHovered(false)}
             onFocus={() => setIsFocused(true)}
             onBlur={() => setIsFocused(false)}
-            onClick={sayHello}
+            onClick={blink}
         >
             <CaricatureArtwork />
         </button>
