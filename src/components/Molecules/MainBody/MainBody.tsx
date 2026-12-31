@@ -2,10 +2,7 @@ import './MainBody.css'
 
 import React, { lazy, Suspense, useDeferredValue } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-    useMinimumLoaderTime,
-    useProfileDataContext,
-} from '../../../context/ProfileDataContext'
+import { useProfileDataContext } from '../../../context/ProfileDataContext'
 import { useRecentArticleContext } from '../../../context/RecentArticleContext'
 import Loader from '../../Atoms/Loader/Loader'
 import Header from '../Header/Header'
@@ -60,8 +57,6 @@ const MainBody = () => {
         skills,
     } = appFeatureAvailability
 
-    const MinimumLoaderTime = useMinimumLoaderTime()
-
     // Keep the loader mounted while section code and hero artwork suspend.
     const showLoadingContent = useDeferredValue(
         isLoadingProfile || (recentArticles && isLoadingArticles)
@@ -86,7 +81,6 @@ const MainBody = () => {
                         {hobbies && <Hobbies />}
                         {getInTouch && <GetInTouch />}
                         {contactDetails && <Contact />}
-                        <MinimumLoaderTime />
                     </>
                 )}
             </Suspense>

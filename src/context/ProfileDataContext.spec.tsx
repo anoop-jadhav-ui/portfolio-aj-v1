@@ -5,7 +5,6 @@ import LandingPage from '../components/Pages/LandingPage/LandingPage'
 import { initialProfileData } from '../helpers/defaultValues'
 import fetchProfileData from '../helpers/fetchProfileData'
 import { getRecentArticles } from '../helpers/hashnodeApi'
-import holdLoader from '../helpers/holdLoader'
 import TranslationSeed from '../testUtils/TranslationSeed'
 import { ProfileData } from '../types/profileDataTypes'
 import {
@@ -16,9 +15,6 @@ import { RecentArticleContextProvider } from './RecentArticleContext'
 
 vi.mock('../helpers/fetchProfileData')
 vi.mock('../helpers/hashnodeApi')
-vi.mock('../helpers/holdLoader', () => ({
-    default: vi.fn(() => Promise.resolve()),
-}))
 vi.mock('../components/Molecules/Header/Header', () => ({
     default: () => <header>Portfolio header</header>,
 }))
@@ -61,10 +57,10 @@ const profile: ProfileData = {
     },
 }
 
-const Page = ({ home = true }: { home?: boolean }) => (
+const Page = () => (
     <TranslationSeed>
         <ProfileDataContextProvider>
-            {home && <LandingPage />}
+            <LandingPage />
         </ProfileDataContextProvider>
     </TranslationSeed>
 )
@@ -112,37 +108,6 @@ describe('profile loading', () => {
         expect(screen.queryByRole('status')).not.toBeInTheDocument()
         expect(screen.getByText('Portfolio header')).toBeInTheDocument()
         expect(screen.getByRole('navigation')).toBeInTheDocument()
-    })
-
-    it('keeps the loader up for its minimum time after content is ready', async () => {
-        const minimumTime = Promise.withResolvers<void>()
-        vi.mocked(holdLoader).mockReturnValue(minimumTime.promise)
-        vi.mocked(fetchProfileData).mockResolvedValueOnce(profile)
-        render(<Page />)
-        const loader = screen.getByRole('status')
-        await act(async () => {})
-
-        expect(screen.getByRole('status')).toBe(loader)
-        expect(screen.queryByRole('heading')).not.toBeInTheDocument()
-
-        await act(async () => minimumTime.resolve())
-
-        expect(await screen.findByRole('heading')).toBeInTheDocument()
-        expect(screen.queryByRole('status')).not.toBeInTheDocument()
-        vi.mocked(holdLoader).mockImplementation(() => Promise.resolve())
-    })
-
-    it('does not hold the loader again when returning to Home', async () => {
-        vi.mocked(fetchProfileData).mockResolvedValueOnce(profile)
-        const { rerender } = render(<Page />)
-        await screen.findByRole('heading')
-
-        rerender(<Page home={false} />)
-        rerender(<Page />)
-
-        expect(screen.queryByRole('status')).not.toBeInTheDocument()
-        expect(screen.getByRole('heading')).toBeInTheDocument()
-        expect(holdLoader).toHaveBeenCalledOnce()
     })
 
     it('preserves the same loader while an enabled section chunk is pending', async () => {
