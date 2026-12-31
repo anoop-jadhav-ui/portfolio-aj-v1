@@ -1,6 +1,6 @@
 .tag {
     font-size: var(--font-micro) !important;
-    color: var(--grey10);
+    color: var(--color-primary-foreground);
     font-weight: bold;
     background-color: var(--primary-color);
     padding: 1px 0.65rem;

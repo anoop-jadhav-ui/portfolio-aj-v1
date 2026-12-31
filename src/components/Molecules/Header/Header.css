@@ -20,6 +20,7 @@
         align-items: center;
         justify-content: space-between;
 
+        width: 100%;
         max-width: var(--app-max-width);
         margin: auto;
 
@@ -28,13 +29,14 @@
         .menu {
             display: flex;
             align-items: center;
-            gap: 2rem;
+            gap: clamp(1rem, 2vw, 2rem);
 
             .menuItem {
                 .darkModeSwitch {
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
+                    flex: none;
                     min-width: var(--touch-target);
                     min-height: var(--touch-target);
 
@@ -53,11 +55,13 @@
                     display: inline-flex;
                     align-items: center;
                     justify-content: center;
+                    flex: none;
                     min-width: var(--touch-target);
                     padding-block: calc((var(--touch-target) - 1.5rem) / 2);
                     font-size: max(1rem, 14px);
                     line-height: 1.5rem;
                     color: var(--grey1);
+                    white-space: nowrap;
                 }
 
                 &.selected {
@@ -107,12 +111,36 @@
             column-gap: 0.5rem;
 
             .menu {
-                gap: clamp(0.25rem, 2vw, 1rem);
+                flex: none;
+                gap: clamp(0.625rem, 2vw, 1rem);
+
+                .darkModeSwitch svg {
+                    width: 20px;
+                    height: 20px;
+                }
             }
         }
 
         &.overlayHeader {
             padding-inline: 0;
+        }
+    }
+
+}
+
+@media (max-width: 320px) {
+    .header {
+        .header-wrapper {
+            padding-inline: 0.75rem;
+
+            .logo {
+                min-width: 0;
+                font-size: 1rem;
+
+                :last-child {
+                    font-size: 1.4rem;
+                }
+            }
         }
     }
 }

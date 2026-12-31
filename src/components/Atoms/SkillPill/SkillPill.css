@@ -9,8 +9,8 @@
     align-items: center;
     justify-content: center;
 
-    background-color: var(--grey9);
-    color: var(--grey1);
+    background-color: var(--color-card);
+    color: var(--color-card-foreground);
 
     padding: 1.5rem;
     border-radius: 0.5rem;

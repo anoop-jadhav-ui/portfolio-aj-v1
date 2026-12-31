@@ -25,12 +25,12 @@
 
     &.brand {
         border: var(--border-width) solid var(--primary-color);
-        background: var(--primary-color);
-        color: var(--grey10);
+        background: var(--color-primary);
+        color: var(--color-primary-foreground);
         border: 0;
 
         &:hover {
-            background-color: var(--primary-color-dark);
+            background-color: var(--color-primary-hover);
         }
     }
 

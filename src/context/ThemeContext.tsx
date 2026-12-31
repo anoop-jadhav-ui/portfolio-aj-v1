@@ -35,6 +35,18 @@ const ThemeContextProvider = ({ children }: { children: ReactNode }) => {
         document.body.style.setProperty('--primary-color', accent.main)
         document.body.style.setProperty('--primary-color-dark', accent.dark)
         document.body.style.setProperty('--primary-color-light', accent.light)
+        document.body.style.setProperty(
+            '--color-primary',
+            accent.main
+        )
+        document.body.style.setProperty(
+            '--color-primary-hover',
+            accent.dark
+        )
+        document.body.style.setProperty(
+            '--color-primary-foreground',
+            darkMode ? '#18181b' : '#fafafa'
+        )
     }, [currentPrimaryColor, darkMode])
 
     return (
