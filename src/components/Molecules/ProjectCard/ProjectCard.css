@@ -6,7 +6,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: var(--grey9);
+    background-color: var(--color-card);
 
     &:is(:hover, :focus-within) {
         background-color: var(--link-hover-background);
@@ -46,7 +46,7 @@
 
         .tag {
             font-size: var(--font-micro) !important;
-            color: var(--grey10);
+            color: var(--color-primary-foreground);
             font-weight: bold;
             background-color: var(--primary-color);
             padding: 1px 0.65rem;

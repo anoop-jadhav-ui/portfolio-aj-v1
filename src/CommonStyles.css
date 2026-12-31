@@ -18,11 +18,44 @@ html:has(dialog[open]) {
 }
 
 body {
+    /* Primitive neutral palette */
+    --neutral-50: #fafafa;
+    --neutral-100: #f4f4f5;
+    --neutral-200: #e4e4e7;
+    --neutral-300: #d4d4d8;
+    --neutral-400: #a1a1aa;
+    --neutral-500: #71717a;
+    --neutral-600: #52525b;
+    --neutral-700: #3f3f46;
+    --neutral-800: #27272a;
+    --neutral-900: #18181b;
+    --neutral-950: #09090b;
+
+    /* Semantic color tokens */
+    --color-background: var(--neutral-900);
+    --color-foreground: var(--neutral-50);
+    --color-card: var(--neutral-800);
+    --color-card-foreground: var(--neutral-50);
+    --color-muted: var(--neutral-700);
+    --color-muted-foreground: var(--neutral-400);
+    --color-border: var(--neutral-700);
+    --color-input: var(--neutral-800);
+    --color-ring: var(--primary-color);
+    --color-primary: var(--primary-color);
+    --color-primary-hover: var(--primary-color-dark);
+    --color-primary-foreground: var(--neutral-900);
+    --color-success: #27ae60;
+    --color-success-foreground: var(--neutral-900);
+    --color-warning: #f2c94c;
+    --color-warning-foreground: var(--neutral-950);
+    --color-error: #ef4444;
+    --color-error-foreground: var(--neutral-50);
+
     --grey1: #fafafa;
     --grey2: #f4f4f5;
     --grey3: #e4e4e7;
     --grey4: #d4d4d8;
-    --grey5: #d4d4d8;
+    --grey5: #a1a1aa;
     --grey6: #71717a;
     --grey7: #52525b;
     --grey8: #3f3f46;
@@ -32,13 +65,23 @@ body {
     --is-dark: true;
 
     &.light {
+        --color-background: var(--neutral-50);
+        --color-foreground: var(--neutral-950);
+        --color-card: var(--neutral-100);
+        --color-card-foreground: var(--neutral-950);
+        --color-muted: var(--neutral-200);
+        --color-muted-foreground: var(--neutral-600);
+        --color-border: var(--neutral-300);
+        --color-input: var(--neutral-50);
+        --color-primary-foreground: var(--neutral-50);
+
         --grey1: #18181b;
         --grey2: #27272a;
         --grey3: #3f3f46;
         --grey4: #52525b;
         --grey5: #71717a;
-        --grey6: #d4d4d8;
-        --grey7: #d4d4d8;
+        --grey6: #a1a1aa;
+        --grey7: #52525b;
         --grey8: #e4e4e7;
         --grey9: #f4f4f5;
         --grey10: #fafafa;
@@ -46,8 +89,8 @@ body {
         --is-dark: false;
     }
 
-    --app-background: var(--grey10);
-    --input-background: var(--grey10);
+    --app-background: var(--color-background);
+    --input-background: var(--color-input);
 
     /* banner colors */
     --orange: #f2994a;
@@ -267,10 +310,10 @@ body {
     }
 
     input {
-        background-color: var(--grey9);
+        background-color: var(--color-input);
 
         &:hover {
-            background-color: var(--grey8);
+            background-color: var(--color-muted);
         }
 
         width: 100%;
@@ -278,7 +321,7 @@ body {
         height: 3rem;
         padding: 0 1rem;
         border-radius: var(--border-radius);
-        color: var(--grey1);
+        color: var(--color-foreground);
         caret-color: var(--primary-color);
         accent-color: var(--primary-color);
         font: inherit;
@@ -288,10 +331,10 @@ body {
     }
 
     textarea {
-        background-color: var(--grey9);
+        background-color: var(--color-input);
 
         &:hover {
-            background-color: var(--grey8);
+            background-color: var(--color-muted);
         }
 
         width: 100%;
@@ -299,7 +342,7 @@ body {
         height: 6.5rem;
         padding: 0.5rem 1rem;
         border-radius: var(--border-radius);
-        color: var(--grey1);
+        color: var(--color-foreground);
         caret-color: var(--primary-color);
         accent-color: var(--primary-color);
         font: inherit;

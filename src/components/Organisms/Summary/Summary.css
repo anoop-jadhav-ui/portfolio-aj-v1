@@ -132,7 +132,7 @@
         span:nth-child(1) {
             background: var(--primary-color);
             padding: 0 0.5rem;
-            color: var(--grey10);
+            color: var(--color-primary-foreground);
             font-weight: bold;
         }
     }

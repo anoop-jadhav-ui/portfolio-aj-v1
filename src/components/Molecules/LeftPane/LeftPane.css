@@ -11,7 +11,7 @@
     width: min(var(--pane-width), calc(100vw - 3rem));
     max-height: calc(100dvh - var(--pane-top) - 1rem);
     border-radius: 0 var(--border-radius) var(--border-radius) 0;
-    background-color: var(--grey9);
+    background-color: var(--color-card);
     z-index: 90;
     transition: transform 250ms ease-out;
 

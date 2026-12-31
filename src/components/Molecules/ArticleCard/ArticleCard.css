@@ -4,7 +4,7 @@
     overflow: hidden;
     border-radius: var(--border-radius);
     box-sizing: content-box;
-    background-color: var(--grey9);
+    background-color: var(--color-card);
 
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
     }
 
     .article-content {
-        color: var(--grey1);
+        color: var(--color-card-foreground);
         box-sizing: content-box !important;
         padding: 1rem;
 
