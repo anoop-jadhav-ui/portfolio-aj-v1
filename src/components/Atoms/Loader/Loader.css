@@ -3,6 +3,8 @@
     place-items: center;
     padding: 2rem;
     --aj-ink: var(--primary-color);
+    /* Matches the animation-duration in aj-logo-animated-strip.svg. */
+    --loader-logo-duration: 1s;
 
     /* The A and J take the text colour (white in dark mode); the ring stays primary. */
     .aj-letter {
@@ -24,6 +26,12 @@
         height: auto;
     }
 
+    /* The text holds its space, hidden, until the logo has finished drawing. */
+    .loader-wordmark,
+    .loading-text {
+        animation: loader-reveal 0.2s ease-out var(--loader-logo-duration) both;
+    }
+
     .loader-wordmark {
         /* "Loading" is drawn at 28.75 units per em in a 186-unit box, so
            186 / 28.75 = 6.47 ems of width renders it at the header logo's
@@ -32,12 +40,13 @@
         margin: 0 auto;
 
         .red-dot {
-            animation: loader-bounce 1s infinite;
+            animation: loader-bounce 1s var(--loader-logo-duration) infinite;
         }
 
         .i-char {
             transform-origin: 50% 100%;
-            animation: loader-bounce-platform 1s infinite;
+            animation: loader-bounce-platform 1s var(--loader-logo-duration)
+                infinite;
         }
     }
 
@@ -75,6 +84,15 @@
     min-height: 18rem;
 }
 
+@keyframes loader-reveal {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
 @keyframes loader-bounce {
     0%,
     20%,
@@ -105,7 +123,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* The logo does not draw here, so there is nothing to wait for. */
+    .loader .loading-text,
     .loader .loader-wordmark {
+        animation: none;
+
         .red-dot,
         .i-char {
             animation: none;
