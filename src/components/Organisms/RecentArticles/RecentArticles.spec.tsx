@@ -24,7 +24,7 @@ describe('RecentArticles loading', () => {
 
         expect(screen.getByRole('status')).toHaveClass('loader-panel')
         expect(
-            screen.getByRole('status').querySelector('.red-dot')
+            screen.getByRole('status').querySelector('.loader-logo svg')
         ).toBeInTheDocument()
 
         vi.mocked(useRecentArticleContext).mockReturnValue({

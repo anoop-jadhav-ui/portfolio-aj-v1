@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="AJ monogram, strips sweeping in">
+  <title>AJ</title>
+  <style>
+    .aj-ink{fill:var(--aj-ink,#000)}
+    .aj-m{fill:none;stroke:#fff;stroke-width:80;stroke-dasharray:1 1;stroke-dashoffset:1;animation-duration:3.0s;animation-iteration-count:1;animation-fill-mode:both}
+    .aj-m-jm,.aj-m-jt{stroke-width:88}
+    @media (prefers-color-scheme:dark){.aj-ink{fill:var(--aj-ink,#fff)}}
+    .aj-m-r{animation-name:aj-s-r}.aj-m-aa{animation-name:aj-s-aa}.aj-m-as{animation-name:aj-s-as}.aj-m-ab{animation-name:aj-s-ab}.aj-m-jm{animation-name:aj-s-jm}.aj-m-jt{animation-name:aj-s-jt}
+    @keyframes aj-s-r{0%,0%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}20%,100%{stroke-dashoffset:0}}
+    @keyframes aj-s-aa{0%,20%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.6523,0,0.8244,0.5019)}33.07%,100%{stroke-dashoffset:0}}
+    @keyframes aj-s-as{0%,32.87%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.1767,0.4952,0.3442,1)}46%,100%{stroke-dashoffset:0}}
+    @keyframes aj-s-ab{0%,46%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(.65,0,.35,1)}53.33%,100%{stroke-dashoffset:0}}
+    @keyframes aj-s-jm{0%,53.33%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.7356,0,0.6267,0.6998)}76.8%,100%{stroke-dashoffset:0}}
+    @keyframes aj-s-jt{0%,76.3%{stroke-dashoffset:1;animation-timing-function:cubic-bezier(0.2313,0.611,0.5442,1)}86.67%,100%{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.aj-logo,.aj-m{animation:none}.aj-m{stroke-dashoffset:0}}
+  </style>
+  <defs>
+    <mask id="aj-mk-r" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><circle class="aj-m aj-m-r" pathLength="1" cx="512" cy="512" r="416" transform="rotate(-90 512 512)"/></mask><mask id="aj-mk-aa" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="aj-m aj-m-aa" pathLength="1" d="M341.1 743.8A288 288 0 0 1 427 236.8"/></mask><mask id="aj-mk-as" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="aj-m aj-m-as" pathLength="1" d="M448 185.6V832"/></mask><mask id="aj-mk-ab" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="aj-m aj-m-ab" pathLength="1" d="M249.6 512H422.4"/></mask><mask id="aj-mk-jm" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="aj-m aj-m-jm" pathLength="1" d="M537.1 225.1A288 288 0 0 1 697.1 291.4A64 64 0 0 1 720 340.4V683.6A64 64 0 0 1 697.1 732.6A288 288 0 0 1 539.1 798.7"/></mask><mask id="aj-mk-jt" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><path class="aj-m aj-m-jt" pathLength="1" d="M576 768V660"/></mask>
+  </defs>
+  <g class="aj-logo">
+    <path class="aj-ink" mask="url(#aj-mk-r)" fill-rule="evenodd" d="M64 512a448 448 0 1 0 896 0a448 448 0 1 0-896 0zM128 512a384 384 0 1 1 768 0a384 384 0 1 1-768 0z"/>
+    <path class="aj-ink aj-letter" mask="url(#aj-mk-aa)" d="M320 768A320 320 0 0 1 416 206.7V274.7A256 256 0 0 0 320 681.3Z"/>
+    <path class="aj-ink aj-letter" mask="url(#aj-mk-as)" d="M480 193.6V830.4A320 320 0 0 1 416 817.3V274.7A256 256 0 0 0 408 278.1V209.4A320 320 0 0 1 480 193.6Z"/>
+    <path class="aj-ink aj-letter" mask="url(#aj-mk-ab)" d="M243.2 480H435.2V544H243.2Z"/>
+    <path class="aj-ink aj-letter" mask="url(#aj-mk-jm)" d="M544 193.6A320 320 0 0 1 752 300.3V723.7A320 320 0 0 1 544 830.4V766A256 256 0 0 0 688 697.9V326.1A256 256 0 0 0 544 258Z"/>
+    <path class="aj-ink aj-letter" mask="url(#aj-mk-jt)" d="M544 672H608V768H544Z"/>
+  </g>
+</svg>

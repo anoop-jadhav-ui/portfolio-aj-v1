@@ -121,6 +121,11 @@ is revealed, so the hero background cannot appear without the character.
 Artwork load/decode failures reach the page error boundary instead of revealing
 a broken portrait; article failures retain their logged, empty-section fallback.
 Decorative 3D assets and below-the-fold images remain deferred.
+The loading screen plays the AJ monogram animation once (primary-colour ring,
+text-colour letters), above the looping wordmark loader. The monogram comes from
+`src/assets/aj-logo-animated-strip.svg`, which is inlined so it follows the site
+theme. On the first load of a visit it stays up for at least three seconds
+(`src/helpers/holdLoader.ts`) so the animation can finish.
 The section navigation then becomes
 available as a left sidebar on desktop and a compact drawer on mobile.
 If the request fails or the snapshot is empty, the app logs the failure and
