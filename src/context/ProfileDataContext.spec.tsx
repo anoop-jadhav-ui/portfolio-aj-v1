@@ -81,9 +81,12 @@ describe('profile loading', () => {
         expect(screen.getByRole('status')).toHaveTextContent(
             'Loading profile...'
         )
+        expect(
+            screen.getByText('Loading profile...').parentElement
+        ).toHaveClass('loader-sr-only')
         expect(screen.getByRole('status')).toHaveClass('loader-profile')
         expect(
-            screen.getByRole('status').querySelector('.red-dot')
+            screen.getByRole('status').querySelector('.loader-logo svg')
         ).toBeInTheDocument()
         expect(screen.queryByRole('heading')).not.toBeInTheDocument()
         expect(screen.queryByRole('navigation')).not.toBeInTheDocument()

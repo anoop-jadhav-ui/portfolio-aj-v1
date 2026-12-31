@@ -2,15 +2,34 @@
     display: grid;
     place-items: center;
     padding: 2rem;
+    --aj-ink: var(--primary-color);
+
+    /* The A and J take the text colour (white in dark mode); the ring stays primary. */
+    .aj-letter {
+        fill: var(--grey1);
+    }
 
     .svg-wrapper {
         width: min(186px, 100%);
+    }
+
+    .loader-logo {
+        width: 8.125rem;
+        margin: 0 auto;
     }
 
     svg {
         display: block;
         width: 100%;
         height: auto;
+    }
+
+    .loader-wordmark {
+        /* "Loading" is drawn at 28.75 units per em in a 186-unit box, so
+           186 / 28.75 = 6.47 ems of width renders it at the header logo's
+           1.25rem, the largest text in the header. */
+        width: calc(1.25rem * 6.47);
+        margin: 0 auto;
 
         .red-dot {
             animation: loader-bounce 1s infinite;
@@ -25,6 +44,22 @@
     .loading-text {
         color: var(--primary-color);
         font-size: var(--font-small);
+    }
+
+    .loader-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 320px) {
+    /* The header name shrinks to 1rem here, so "Loading" follows it. */
+    .loader .loader-wordmark {
+        width: calc(1rem * 6.47);
     }
 }
 
@@ -70,7 +105,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .loader svg {
+    .loader .loader-wordmark {
         .red-dot,
         .i-char {
             animation: none;
